@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import type { Priority, Task, TaskInput } from '../tasks/types'
+import { Bell, Plus, X } from 'lucide-react'
+import { MAX_REMINDERS, type Priority, type Task, type TaskInput } from '../tasks/types'
 import { fromLocalInput, toLocalInput } from '../tasks/time'
 import styles from './TaskForm.module.css'
 
@@ -10,6 +11,36 @@ interface Props {
   onCancel?: () => void
   /** Show only the title until the user starts typing (the quick-add bar) */
   compact?: boolean
+}
+
+/** A reminder row: the saved time (if any) and what the input shows. */
+interface ReminderRow {
+  key: number
+  saved: string | null
+  local: string
+}
+
+let nextKey = 1
+
+function rowsOf(task?: Task): ReminderRow[] {
+  return (task?.reminders ?? []).map((r) => ({ key: nextKey++, saved: r.remindAt, local: toLocalInput(r.remindAt) }))
+}
+
+/** An unchanged row sends back its exact saved time, so a dismissed reminder stays dismissed. */
+function reminderTimes(rows: ReminderRow[]): string[] {
+  const times = rows
+    .filter((r) => r.local)
+    .map((r) => (r.saved && toLocalInput(r.saved) === r.local ? r.saved : fromLocalInput(r.local)!))
+  return [...new Set(times)]
+}
+
+/** An hour before the due time if that is still ahead, otherwise an hour from now, on the minute. */
+function suggestReminder(dueLocal: string): string {
+  const hour = 3_600_000
+  const due = dueLocal ? new Date(dueLocal).getTime() - hour : 0
+  const at = new Date(due > Date.now() ? due : Date.now() + hour)
+  at.setSeconds(0, 0)
+  return toLocalInput(at.toISOString())
 }
 
 const PRIORITIES: { value: Priority; label: string }[] = [
@@ -23,7 +54,7 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
   const [notes, setNotes] = useState(task?.notes ?? '')
   const [priority, setPriority] = useState<Priority>(task?.priority ?? 'MEDIUM')
   const [dueAt, setDueAt] = useState(toLocalInput(task?.dueAt ?? null))
-  const [remindAt, setRemindAt] = useState(toLocalInput(task?.remindAt ?? null))
+  const [reminders, setReminders] = useState<ReminderRow[]>(() => rowsOf(task))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -40,14 +71,14 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
         notes: notes.trim() || null,
         priority,
         dueAt: fromLocalInput(dueAt),
-        remindAt: fromLocalInput(remindAt),
+        reminders: reminderTimes(reminders),
       })
       if (!task) {
         setTitle('')
         setNotes('')
         setPriority('MEDIUM')
         setDueAt('')
-        setRemindAt('')
+        setReminders([])
       }
     } catch (err) {
       setError((err as Error).message || 'Could not save the task')
@@ -84,10 +115,6 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
               <input type="datetime-local" value={dueAt} onChange={(e) => setDueAt(e.target.value)} />
             </label>
             <label className={styles.field}>
-              <span>Remind me</span>
-              <input type="datetime-local" value={remindAt} onChange={(e) => setRemindAt(e.target.value)} />
-            </label>
-            <label className={styles.field}>
               <span>Priority</span>
               <select value={priority} onChange={(e) => setPriority(e.target.value as Priority)}>
                 {PRIORITIES.map((p) => (
@@ -97,6 +124,43 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
                 ))}
               </select>
             </label>
+          </div>
+          <div className={styles.reminders}>
+            <span className={styles.label}>Reminders</span>
+            {reminders.map((r, i) => (
+              <div key={r.key} className={styles.reminder}>
+                <Bell size={16} strokeWidth={1.5} aria-hidden="true" />
+                <input
+                  type="datetime-local"
+                  value={r.local}
+                  aria-label={`Reminder ${i + 1}`}
+                  onChange={(e) =>
+                    setReminders((list) => list.map((x) => (x.key === r.key ? { ...x, local: e.target.value } : x)))
+                  }
+                />
+                <button
+                  type="button"
+                  className={styles.remove}
+                  onClick={() => setReminders((list) => list.filter((x) => x.key !== r.key))}
+                  aria-label={`Remove reminder ${i + 1}`}
+                  title="Remove"
+                >
+                  <X size={16} strokeWidth={1.5} />
+                </button>
+              </div>
+            ))}
+            {reminders.length < MAX_REMINDERS && (
+              <button
+                type="button"
+                className={styles.add}
+                onClick={() =>
+                  setReminders((list) => [...list, { key: nextKey++, saved: null, local: suggestReminder(dueAt) }])
+                }
+              >
+                <Plus size={16} strokeWidth={1.5} />
+                Add reminder
+              </button>
+            )}
           </div>
           {error && <p className={styles.error}>{error}</p>}
           <div className={styles.actions}>

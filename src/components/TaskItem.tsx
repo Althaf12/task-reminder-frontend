@@ -1,5 +1,5 @@
 import { Bell, Calendar, Pencil, RotateCcw, Trash2 } from 'lucide-react'
-import type { Task } from '../tasks/types'
+import { nextReminder, type Task } from '../tasks/types'
 import { formatWhen, isOverdue } from '../tasks/time'
 import styles from './TaskItem.module.css'
 
@@ -13,6 +13,9 @@ interface Props {
 export default function TaskItem({ task, onToggle, onEdit, onDelete }: Props) {
   const done = task.status === 'DONE'
   const overdue = !done && isOverdue(task.dueAt)
+  const upcoming = done ? undefined : nextReminder(task)
+  // Reminders are sorted, so the ones after the next one are later
+  const later = upcoming ? task.reminders.slice(task.reminders.indexOf(upcoming) + 1).filter((r) => !r.dismissedAt).length : 0
 
   return (
     <li className={`${styles.item} ${done ? styles.done : ''}`}>
@@ -44,10 +47,11 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete }: Props) {
               {formatWhen(task.dueAt)}
             </span>
           )}
-          {!done && task.remindAt && (
-            <span>
+          {upcoming && (
+            <span title={later ? `${later} more reminder${later > 1 ? 's' : ''} after this` : undefined}>
               <Bell size={14} strokeWidth={1.5} />
-              {formatWhen(task.remindAt)}
+              {formatWhen(upcoming.remindAt)}
+              {later > 0 && ` +${later}`}
             </span>
           )}
         </div>

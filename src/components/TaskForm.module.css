@@ -40,7 +40,7 @@
 
 .row {
   display: grid;
-  grid-template-columns: 1fr 1fr 140px;
+  grid-template-columns: 1fr 160px;
   gap: 12px;
 }
 
@@ -57,6 +57,81 @@
   padding: 0 10px;
   font-size: 14px;
   color-scheme: light dark;
+}
+
+.reminders {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.reminder {
+  display: grid;
+  grid-template-columns: 16px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+}
+
+.reminder input {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 14px;
+  color-scheme: light dark;
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.reminder input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.remove,
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.remove {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.add {
+  justify-self: start;
+  gap: 6px;
+  height: 32px;
+  padding: 0 10px 0 6px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.remove:hover,
+.add:hover {
+  background: var(--hover);
+}
+
+.remove:hover {
+  color: var(--text-primary);
 }
 
 .error {

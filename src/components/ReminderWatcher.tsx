@@ -3,11 +3,15 @@ import { Bell, Check, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useTasks } from '../context/TasksContext'
 import { completeTask, dismissReminder, dueReminders } from '../tasks/taskService'
-import type { Task } from '../tasks/types'
+import type { DueReminder } from '../tasks/types'
 import { formatWhen } from '../tasks/time'
 import styles from './ReminderWatcher.module.css'
 
 const POLL_MS = 60_000
+
+function describe(r: DueReminder): string {
+  return r.task.dueAt ? `Due ${formatWhen(r.task.dueAt)}` : `Reminder ${formatWhen(r.remindAt)}`
+}
 
 /**
  * Checks for due reminders every minute while the app is open and shows them in the corner, plus a
@@ -16,7 +20,7 @@ const POLL_MS = 60_000
 export default function ReminderWatcher() {
   const { isGuest, isAuthChecked } = useAuth()
   const { version, changed } = useTasks()
-  const [due, setDue] = useState<Task[]>([])
+  const [due, setDue] = useState<DueReminder[]>([])
   const notified = useRef(new Set<string>())
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>(() =>
     'Notification' in window ? Notification.permission : 'unsupported',
@@ -30,12 +34,11 @@ export default function ReminderWatcher() {
         const list = await dueReminders()
         if (cancelled) return
         setDue(list)
-        for (const t of list) {
-          const key = `${t.id}:${t.remindAt}`
-          if (notified.current.has(key)) continue
-          notified.current.add(key)
+        for (const r of list) {
+          if (notified.current.has(r.id)) continue
+          notified.current.add(r.id)
           if ('Notification' in window && Notification.permission === 'granted') {
-            new Notification(t.title, { body: t.dueAt ? `Due ${formatWhen(t.dueAt)}` : 'Reminder', tag: key })
+            new Notification(r.task.title, { body: describe(r), tag: r.id })
           }
         }
       } catch {
@@ -52,10 +55,11 @@ export default function ReminderWatcher() {
 
   if (isGuest || due.length === 0) return null
 
-  const act = async (task: Task, action: 'done' | 'dismiss') => {
-    setDue((list) => list.filter((t) => t.id !== task.id))
+  const act = async (reminder: DueReminder, action: 'done' | 'dismiss') => {
+    // Done closes every reminder of the task; dismiss closes this one
+    setDue((list) => list.filter((r) => (action === 'done' ? r.task.id !== reminder.task.id : r.id !== reminder.id)))
     try {
-      await (action === 'done' ? completeTask(task.id) : dismissReminder(task.id))
+      await (action === 'done' ? completeTask(reminder.task.id) : dismissReminder(reminder.id))
     } finally {
       changed()
     }
@@ -67,8 +71,8 @@ export default function ReminderWatcher() {
         <div key={t.id} className={styles.card} role="alert">
           <Bell size={18} strokeWidth={1.5} className={styles.bell} />
           <div className={styles.text}>
-            <strong>{t.title}</strong>
-            <span>{t.dueAt ? `Due ${formatWhen(t.dueAt)}` : `Reminder ${formatWhen(t.remindAt!)}`}</span>
+            <strong>{t.task.title}</strong>
+            <span>{describe(t)}</span>
           </div>
           <button className={styles.btn} onClick={() => act(t, 'done')} title="Mark as done" aria-label="Mark as done">
             <Check size={16} strokeWidth={1.5} />

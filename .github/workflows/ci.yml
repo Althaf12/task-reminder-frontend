@@ -1,0 +1,50 @@
+# Tests and builds on GitHub's machines, then the runner on the Pi installs the finished site.
+# Nothing is built on the Pi. One-time server setup: README.md in ~/task-reminder-setup on the Pi.
+name: Task Reminder Frontend
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: site
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Linux, ARM64]
+    concurrency:
+      group: task-reminder-frontend-deploy
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+      - name: Install on the Pi
+        run: sudo /usr/local/sbin/task-reminder-deploy frontend "$RUNNER_TEMP/site" "$GITHUB_SHA"
+      - name: Clean up
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/site"

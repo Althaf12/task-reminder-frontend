@@ -1,6 +1,13 @@
 export type Priority = 'LOW' | 'MEDIUM' | 'HIGH'
 export type TaskStatus = 'OPEN' | 'DONE'
 
+/** One moment to be reminded. Shown from remindAt until dismissed or the task is done. */
+export interface Reminder {
+  id: string
+  remindAt: string
+  dismissedAt: string | null
+}
+
 /** A task as the backend returns it. Times are ISO-8601 UTC instants. */
 export interface Task {
   id: string
@@ -9,8 +16,8 @@ export interface Task {
   priority: Priority
   status: TaskStatus
   dueAt: string | null
-  remindAt: string | null
-  reminderDismissedAt: string | null
+  /** Earliest first */
+  reminders: Reminder[]
   completedAt: string | null
   createdAt: string
   updatedAt: string
@@ -22,5 +29,27 @@ export interface TaskInput {
   notes?: string | null
   priority?: Priority
   dueAt?: string | null
-  remindAt?: string | null
+  /** The full list of reminder times. Times left out are removed. */
+  reminders?: string[]
+}
+
+/** A reminder whose time has come, with its task. */
+export interface DueReminder {
+  id: string
+  remindAt: string
+  task: Task
+}
+
+export interface Preferences {
+  timeZone: string
+  dailyDigest: boolean
+  /** "09:00:00" */
+  digestTime: string
+}
+
+export const MAX_REMINDERS = 10
+
+/** The next reminder still to come, if any. */
+export function nextReminder(task: Task, now = Date.now()): Reminder | undefined {
+  return task.reminders.find((r) => !r.dismissedAt && new Date(r.remindAt).getTime() > now)
 }

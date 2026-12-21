@@ -1,5 +1,5 @@
 import { authFetch } from '../auth/httpClient'
-import type { Task, TaskInput, TaskStatus } from './types'
+import type { DueReminder, Preferences, Task, TaskInput, TaskStatus } from './types'
 
 export function listTasks(status?: TaskStatus): Promise<Task[]> {
   return authFetch<Task[]>(`/v1/tasks${status ? `?status=${status}` : ''}`)
@@ -25,15 +25,24 @@ export function reopenTask(id: string): Promise<Task> {
   return authFetch<Task>(`/v1/tasks/${id}/reopen`, { method: 'POST' })
 }
 
-export function dueReminders(): Promise<Task[]> {
-  return authFetch<Task[]>('/v1/reminders/due')
+export function dueReminders(): Promise<DueReminder[]> {
+  return authFetch<DueReminder[]>('/v1/reminders/due')
 }
 
-export function dismissReminder(id: string): Promise<Task> {
-  return authFetch<Task>(`/v1/tasks/${id}/dismiss-reminder`, { method: 'POST' })
+export function dismissReminder(reminderId: string): Promise<DueReminder> {
+  return authFetch<DueReminder>(`/v1/reminders/${reminderId}/dismiss`, { method: 'POST' })
 }
 
-/** Records the visit, as the other apps do. */
+export function getPreferences(): Promise<Preferences> {
+  return authFetch<Preferences>('/v1/preferences')
+}
+
+export function updatePreferences(changes: Partial<Preferences>): Promise<Preferences> {
+  return authFetch<Preferences>('/v1/preferences', { method: 'PUT', body: JSON.stringify(changes) })
+}
+
+/** Records the visit, as the other apps do, with the browser's time zone for the morning email. */
 export async function syncUser(email: string): Promise<void> {
-  await authFetch('/user', { method: 'POST', body: JSON.stringify({ email }) })
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+  await authFetch('/user', { method: 'POST', body: JSON.stringify({ email, timeZone }) })
 }
