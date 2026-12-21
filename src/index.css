@@ -1,0 +1,181 @@
+/*
+ * Task Reminder. Direction: a calm list that tells you what is next and nudges you on time.
+ * Same quiet neutrals as the rest of the suite, one teal accent, no gradients.
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Steel, dark (default) */
+:root,
+[data-theme='dark'] {
+  --bg:              #0d0f12;
+  --surface:         #14171b;
+  --card:            #14171b;
+  --raised:          #1c2026;
+  --border:          rgba(233, 236, 241, 0.08);
+  --border-strong:   rgba(233, 236, 241, 0.14);
+  --hover:           rgba(233, 236, 241, 0.04);
+
+  --text-primary:    #e9ecf1;
+  --text-secondary:  #a2a9b5;
+  --text-tertiary:   #7a828f;
+
+  --accent:          #4fc1ae;
+  --accent-hover:    #7dd6c6;
+  --on-accent:       #0d0f12;
+  --accent-muted:    rgba(79, 193, 174, 0.12);
+  --accent-glow:     rgba(79, 193, 174, 0.22);
+
+  /* Kept for older rules: now flat */
+  --gradient-primary: var(--accent);
+  --gradient-surface: var(--surface);
+  --shadow-card:     none;
+  --shadow-glow:     none;
+  --shadow-menu:     0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --danger:          #e5484d;
+  --danger-muted:    rgba(229, 72, 77, 0.12);
+  --success:         #4cc38a;
+  --success-muted:   rgba(76, 195, 138, 0.12);
+  --warning:         #d9a440;
+  --warning-muted:   rgba(217, 164, 64, 0.12);
+
+  color-scheme: dark;
+}
+
+/* Steel, light */
+[data-theme='light'] {
+  --bg:              #f6f7f9;
+  --surface:         #ffffff;
+  --card:            #ffffff;
+  --raised:          #eef0f3;
+  --border:          rgba(20, 23, 28, 0.09);
+  --border-strong:   rgba(20, 23, 28, 0.16);
+  --hover:           rgba(20, 23, 28, 0.03);
+
+  --text-primary:    #14171c;
+  --text-secondary:  #4b5360;
+  --text-tertiary:   #6b7380;
+
+  --accent:          #0d7466;
+  --accent-hover:    #0a5b50;
+  --on-accent:       #ffffff;
+  --accent-muted:    rgba(13, 116, 102, 0.08);
+  --accent-glow:     rgba(13, 116, 102, 0.16);
+
+  --gradient-primary: var(--accent);
+  --gradient-surface: var(--surface);
+  --shadow-card:     0 1px 2px rgba(20, 23, 28, 0.04);
+  --shadow-glow:     none;
+  --shadow-menu:     0 8px 24px rgba(20, 23, 28, 0.1);
+
+  --danger:          #dc2626;
+  --danger-muted:    rgba(220, 38, 38, 0.08);
+  --success:         #16a34a;
+  --success-muted:   rgba(22, 163, 74, 0.08);
+  --warning:         #b45309;
+  --warning-muted:   rgba(180, 83, 9, 0.08);
+
+  color-scheme: light;
+}
+
+:root {
+  --font: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-height: 56px;
+  --bottom-nav-height: 64px;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Line icons share one stroke across the app */
+svg[stroke='currentColor'] {
+  stroke-width: 1.5px;
+}
+
+code,
+kbd {
+  font-family: var(--mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent-glow);
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* The page heading moves into the app bar on phones */
+@media (max-width: 860px) {
+  .desktop-only {
+    display: none !important;
+  }
+}
