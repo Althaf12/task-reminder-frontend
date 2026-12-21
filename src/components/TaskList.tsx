@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTasks } from '../context/TasksContext'
 import { completeTask, deleteTask, listTasks, reopenTask, updateTask } from '../tasks/taskService'
+import { groupOpenTasks } from '../tasks/groups'
 import type { Task, TaskStatus } from '../tasks/types'
 import TaskForm from './TaskForm'
 import TaskItem from './TaskItem'
@@ -9,19 +10,38 @@ import styles from './TaskList.module.css'
 interface Props {
   status: TaskStatus
   empty: string
+  /** Told about every successful load, so the page can show progress without fetching twice */
+  onLoaded?: (tasks: Task[]) => void
 }
 
-/** One list of the user's tasks (open or done), with edit, complete, reopen and delete. */
-export default function TaskList({ status, empty }: Props) {
+/** How long a ticked task stays to show its check before it leaves the list */
+const LEAVE_MS = 520
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+/**
+ * One list of the user's tasks, with edit, complete, reopen and delete.
+ * Open tasks are grouped down a timeline by when they are due.
+ */
+export default function TaskList({ status, empty, onLoaded }: Props) {
   const { version, changed } = useTasks()
   const [tasks, setTasks] = useState<Task[] | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [editing, setEditing] = useState<Task | null>(null)
+  const [leaving, setLeaving] = useState<Set<string>>(() => new Set())
+  const onLoadedRef = useRef(onLoaded)
+  useEffect(() => {
+    onLoadedRef.current = onLoaded
+  }, [onLoaded])
 
   const load = useCallback(async () => {
     try {
-      setTasks(await listTasks(status))
+      const list = await listTasks(status)
+      setTasks(list)
       setError(null)
+      onLoadedRef.current?.(list)
     } catch (err) {
       setError((err as Error).message || 'Could not load your tasks')
     }
@@ -42,30 +62,70 @@ export default function TaskList({ status, empty }: Props) {
     }
   }
 
+  const removeLocally = (id: string) => {
+    setTasks((list) => list && list.filter((x) => x.id !== id))
+    setLeaving((s) => {
+      const next = new Set(s)
+      next.delete(id)
+      return next
+    })
+  }
+
   const toggle = (t: Task) => {
-    // Move it out of this list straight away; the reload confirms it
-    setTasks((list) => list && list.filter((x) => x.id !== t.id))
-    void run(() => (t.status === 'DONE' ? reopenTask(t.id) : completeTask(t.id)))
+    if (leaving.has(t.id)) return
+    const action = () => (t.status === 'DONE' ? reopenTask(t.id) : completeTask(t.id))
+    // Reopening, or no motion wanted: move it out of this list straight away
+    if (t.status === 'DONE' || prefersReducedMotion()) {
+      removeLocally(t.id)
+      void run(action)
+      return
+    }
+    // Ticking: let the check draw, then the task leaves and the reload confirms it
+    setLeaving((s) => new Set(s).add(t.id))
+    window.setTimeout(() => {
+      removeLocally(t.id)
+      void run(action)
+    }, LEAVE_MS)
   }
 
   const remove = (t: Task) => {
     if (!confirm(`Delete "${t.title}"?`)) return
-    setTasks((list) => list && list.filter((x) => x.id !== t.id))
+    removeLocally(t.id)
     void run(() => deleteTask(t.id))
   }
+
+  const item = (t: Task) => (
+    <TaskItem
+      key={t.id}
+      task={t}
+      completing={leaving.has(t.id)}
+      onToggle={toggle}
+      onEdit={setEditing}
+      onDelete={remove}
+    />
+  )
 
   return (
     <>
       {error && <p className={styles.error}>{error}</p>}
       {tasks === null && !error && <p className={styles.muted}>Loading…</p>}
-      {tasks && tasks.length === 0 && <p className={styles.muted}>{empty}</p>}
-      {tasks && tasks.length > 0 && (
-        <ul className={styles.list}>
-          {tasks.map((t) => (
-            <TaskItem key={t.id} task={t} onToggle={toggle} onEdit={setEditing} onDelete={remove} />
+      {tasks && tasks.length === 0 && <p className={styles.empty}>{empty}</p>}
+
+      {tasks && tasks.length > 0 && status === 'OPEN' && (
+        <div className={styles.timeline}>
+          {groupOpenTasks(tasks).map((g) => (
+            <section key={g.key} className={`${styles.group} ${styles[g.key] ?? ''}`} aria-label={g.label}>
+              <h2 className={styles.groupHead}>
+                <span className={styles.groupLabel}>{g.label}</span>
+                <span className={styles.count}>{g.tasks.length}</span>
+              </h2>
+              <ul className={styles.list}>{g.tasks.map(item)}</ul>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
+
+      {tasks && tasks.length > 0 && status === 'DONE' && <ul className={styles.list}>{tasks.map(item)}</ul>}
 
       {editing && (
         <div className={styles.overlay} onMouseDown={(e) => e.target === e.currentTarget && setEditing(null)}>

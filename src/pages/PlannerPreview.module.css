@@ -1,0 +1,137 @@
+.planner {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 2px 4px rgba(17, 32, 29, 0.04), 0 24px 48px -16px rgba(17, 32, 29, 0.16);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 17px;
+}
+
+.head strong {
+  font-weight: 700;
+}
+
+.head > div span:last-child {
+  display: none;
+}
+
+.group {
+  display: grid;
+  gap: 8px;
+}
+
+.day {
+  justify-self: start;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text-secondary);
+  background: var(--raised);
+}
+
+.today .day {
+  background: var(--sun-muted);
+  color: var(--sun-ink);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.today .list {
+  border-color: color-mix(in srgb, var(--sun) 55%, transparent);
+}
+
+.row {
+  min-height: 48px;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: none;
+  color: var(--on-accent);
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), border-color 180ms var(--ease), transform 120ms var(--ease);
+}
+
+.check:hover {
+  border-color: var(--accent);
+}
+
+.check:active {
+  transform: scale(0.9);
+}
+
+.check polyline {
+  stroke: currentColor;
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 260ms var(--ease) 60ms;
+}
+
+.done .check {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.done .check polyline {
+  stroke-dashoffset: 0;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 200ms var(--ease);
+}
+
+.done .title {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.when {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,10 +1,95 @@
+/* The day's timeline: a rail on the left, a dot per group, each group's tasks on one card */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--border-strong);
+}
+
+.group {
+  position: relative;
+  min-width: 0;
+}
+
+.groupHead {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text-primary);
+}
+
+/* The dot on the rail */
+.groupHead::before {
+  content: '';
+  position: absolute;
+  left: -32px;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.overdue .groupHead::before {
+  border-color: var(--danger);
+}
+
+.overdue .groupLabel {
+  color: var(--danger);
+}
+
+/* Today gets the sun */
+.today .groupHead::before {
+  border-color: var(--sun);
+  background: var(--sun);
+  box-shadow: 0 0 0 4px var(--sun-muted);
+}
+
+.today .groupLabel {
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--sun-muted);
+  color: var(--sun-ink);
+}
+
+.today .list {
+  border-color: color-mix(in srgb, var(--sun) 55%, transparent);
+}
+
 .list {
   margin: 0;
-  padding: 0;
+  padding: 0 4px;
   list-style: none;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--surface);
+  box-shadow: var(--shadow-card);
 }
 
 .muted {
@@ -13,10 +98,19 @@
   color: var(--text-secondary);
 }
 
+.empty {
+  padding: 32px 24px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 16px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
 .error {
   margin-bottom: 12px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--danger-muted);
   color: var(--danger);
   font-size: 14px;
@@ -29,7 +123,7 @@
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(10, 22, 20, 0.5);
 }
 
 .dialog {
@@ -37,13 +131,30 @@
   max-width: 560px;
   padding: 24px;
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 20px;
   background: var(--surface);
   box-shadow: var(--shadow-menu);
 }
 
 .dialogTitle {
   margin-bottom: 16px;
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .timeline {
+    padding-left: 24px;
+  }
+
+  .timeline::before {
+    left: 5px;
+  }
+
+  .groupHead::before {
+    left: -24px;
+    width: 12px;
+    height: 12px;
+    top: 8px;
+  }
 }

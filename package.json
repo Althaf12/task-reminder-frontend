@@ -10,7 +10,7 @@
     "preview": "vite preview --port 5179"
   },
   "dependencies": {
-    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "lucide-react": "^1.94.0",
     "react": "^19.2.0",

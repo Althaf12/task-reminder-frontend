@@ -1,0 +1,57 @@
+.wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ring {
+  flex: none;
+  transform: rotate(-90deg);
+}
+
+.track,
+.fill {
+  fill: none;
+  stroke-width: 6px;
+}
+
+.track {
+  stroke: var(--sun-muted);
+}
+
+.fill {
+  stroke: var(--sun);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 600ms var(--ease);
+}
+
+.allDone .fill {
+  stroke: var(--accent);
+}
+
+/* The count sits in the middle of the ring */
+.count {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 52px;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .label {
+    display: none;
+  }
+}

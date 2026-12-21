@@ -4,34 +4,80 @@
   gap: 12px;
   padding: 12px 8px 12px 12px;
   border-bottom: 1px solid var(--border);
+  transition: opacity 260ms var(--ease) 260ms;
 }
 
 .item:last-child {
   border-bottom: 0;
 }
 
+/* The round check: a ring that fills teal and draws its tick */
 .check {
   flex: none;
-  width: 20px;
-  height: 20px;
-  margin-top: 1px;
+  width: 24px;
+  height: 24px;
+  margin-top: -1px;
   display: grid;
   place-items: center;
-  border: 1.5px solid var(--border-strong);
+  border: 2px solid var(--border-strong);
   border-radius: 50%;
   background: none;
   color: var(--on-accent);
   cursor: pointer;
-  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+  transition:
+    background-color 180ms var(--ease),
+    border-color 180ms var(--ease),
+    transform 120ms var(--ease);
 }
 
 .check:hover {
   border-color: var(--accent);
+  background: var(--accent-muted);
 }
 
-.done .check {
+.check:active {
+  transform: scale(0.9);
+}
+
+.tick {
+  stroke: currentColor;
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.done .check,
+.completing .check {
   border-color: var(--accent);
   background: var(--accent);
+}
+
+.done .tick {
+  stroke-dashoffset: 0;
+}
+
+.completing .check {
+  animation: pop 320ms var(--ease);
+}
+
+.completing .tick {
+  animation: draw 280ms var(--ease) 60ms forwards;
+}
+
+.completing {
+  opacity: 0.45;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.85); }
+  60% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
 }
 
 .body {
@@ -48,8 +94,16 @@
 .title {
   font-size: 15px;
   line-height: 22px;
+  font-weight: 500;
   color: var(--text-primary);
   overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px;
+  transition: background-size 260ms var(--ease), color 260ms var(--ease);
+}
+
+.completing .title {
+  background-size: 100% 1.5px;
+  color: var(--text-tertiary);
 }
 
 .done .title {
@@ -67,7 +121,7 @@
 
 .notes {
   margin-top: 2px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
   white-space: pre-wrap;
@@ -109,7 +163,7 @@
   display: grid;
   place-items: center;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: none;
   color: var(--text-tertiary);
   cursor: pointer;

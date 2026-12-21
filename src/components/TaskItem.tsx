@@ -8,28 +8,29 @@ interface Props {
   onToggle: (task: Task) => void
   onEdit?: (task: Task) => void
   onDelete: (task: Task) => void
+  /** Just ticked: the check draws before the task leaves the list */
+  completing?: boolean
 }
 
-export default function TaskItem({ task, onToggle, onEdit, onDelete }: Props) {
+export default function TaskItem({ task, onToggle, onEdit, onDelete, completing = false }: Props) {
   const done = task.status === 'DONE'
+  const checked = done || completing
   const overdue = !done && isOverdue(task.dueAt)
   const upcoming = done ? undefined : nextReminder(task)
   // Reminders are sorted, so the ones after the next one are later
   const later = upcoming ? task.reminders.slice(task.reminders.indexOf(upcoming) + 1).filter((r) => !r.dismissedAt).length : 0
 
   return (
-    <li className={`${styles.item} ${done ? styles.done : ''}`}>
+    <li className={`${styles.item} ${done ? styles.done : ''} ${completing ? styles.completing : ''}`}>
       <button
         className={styles.check}
         onClick={() => onToggle(task)}
         aria-label={done ? `Mark "${task.title}" as not done` : `Mark "${task.title}" as done`}
-        aria-pressed={done}
+        aria-pressed={checked}
       >
-        {done && (
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
-        )}
+        <svg className={styles.tick} width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polyline points="20 6 9 17 4 12" pathLength={1} />
+        </svg>
       </button>
 
       <div className={styles.body}>
@@ -43,7 +44,6 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete }: Props) {
           {!done && task.dueAt && (
             <span className={overdue ? styles.overdue : undefined}>
               <Calendar size={14} strokeWidth={1.5} />
-              {overdue ? 'Overdue · ' : ''}
               {formatWhen(task.dueAt)}
             </span>
           )}

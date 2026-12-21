@@ -1,6 +1,6 @@
 /*
- * Task Reminder. Direction: a calm list that tells you what is next and nudges you on time.
- * Same quiet neutrals as the rest of the suite, one teal accent, no gradients.
+ * Task Reminder. Direction: a day planner. Bright and airy by default, teal for actions,
+ * sunny yellow only for what is due today.
  */
 
 *, *::before, *::after {
@@ -9,82 +9,90 @@
   padding: 0;
 }
 
-/* Steel, dark (default) */
+/* Planner, light (default) */
 :root,
+[data-theme='light'] {
+  --bg:              #f3f7f8;
+  --surface:         #ffffff;
+  --card:            #ffffff;
+  --raised:          #e8f0f1;
+  --border:          rgba(17, 32, 29, 0.09);
+  --border-strong:   rgba(17, 32, 29, 0.16);
+  --hover:           rgba(17, 32, 29, 0.04);
+
+  --text-primary:    #11201d;
+  --text-secondary:  #4a5a57;
+  --text-tertiary:   #627370;
+
+  --accent:          #0b7d6e;
+  --accent-hover:    #086456;
+  --on-accent:       #ffffff;
+  --accent-muted:    rgba(11, 125, 110, 0.09);
+  --accent-glow:     rgba(11, 125, 110, 0.18);
+
+  /* Due today */
+  --sun:             #ffcf3a;
+  --sun-muted:       rgba(255, 207, 58, 0.24);
+  --sun-ink:         #7a5800;
+
+  --gradient-primary: var(--accent);
+  --gradient-surface: var(--surface);
+  --shadow-card:     0 1px 2px rgba(17, 32, 29, 0.05), 0 4px 12px rgba(17, 32, 29, 0.04);
+  --shadow-glow:     none;
+  --shadow-menu:     0 12px 32px rgba(17, 32, 29, 0.12);
+
+  --danger:          #c9372c;
+  --danger-muted:    rgba(201, 55, 44, 0.08);
+  --success:         #15803d;
+  --success-muted:   rgba(21, 128, 61, 0.08);
+  --warning:         #a35c00;
+  --warning-muted:   rgba(163, 92, 0, 0.08);
+
+  color-scheme: light;
+}
+
+/* Planner, dark */
 [data-theme='dark'] {
-  --bg:              #0d0f12;
-  --surface:         #14171b;
-  --card:            #14171b;
-  --raised:          #1c2026;
-  --border:          rgba(233, 236, 241, 0.08);
-  --border-strong:   rgba(233, 236, 241, 0.14);
-  --hover:           rgba(233, 236, 241, 0.04);
+  --bg:              #0c1615;
+  --surface:         #12201e;
+  --card:            #12201e;
+  --raised:          #1a2b29;
+  --border:          rgba(231, 240, 238, 0.08);
+  --border-strong:   rgba(231, 240, 238, 0.15);
+  --hover:           rgba(231, 240, 238, 0.04);
 
-  --text-primary:    #e9ecf1;
-  --text-secondary:  #a2a9b5;
-  --text-tertiary:   #7a828f;
+  --text-primary:    #e7f0ee;
+  --text-secondary:  #a3b4b1;
+  --text-tertiary:   #7f918e;
 
-  --accent:          #4fc1ae;
-  --accent-hover:    #7dd6c6;
-  --on-accent:       #0d0f12;
-  --accent-muted:    rgba(79, 193, 174, 0.12);
-  --accent-glow:     rgba(79, 193, 174, 0.22);
+  --accent:          #3cc7b1;
+  --accent-hover:    #6fd8c7;
+  --on-accent:       #06231f;
+  --accent-muted:    rgba(60, 199, 177, 0.12);
+  --accent-glow:     rgba(60, 199, 177, 0.22);
 
-  /* Kept for older rules: now flat */
+  --sun:             #ffd23f;
+  --sun-muted:       rgba(255, 210, 63, 0.14);
+  --sun-ink:         #ffd23f;
+
   --gradient-primary: var(--accent);
   --gradient-surface: var(--surface);
   --shadow-card:     none;
   --shadow-glow:     none;
   --shadow-menu:     0 12px 32px rgba(0, 0, 0, 0.45);
 
-  --danger:          #e5484d;
-  --danger-muted:    rgba(229, 72, 77, 0.12);
+  --danger:          #f0605a;
+  --danger-muted:    rgba(240, 96, 90, 0.12);
   --success:         #4cc38a;
   --success-muted:   rgba(76, 195, 138, 0.12);
-  --warning:         #d9a440;
-  --warning-muted:   rgba(217, 164, 64, 0.12);
+  --warning:         #e0ad4a;
+  --warning-muted:   rgba(224, 173, 74, 0.12);
 
   color-scheme: dark;
 }
 
-/* Steel, light */
-[data-theme='light'] {
-  --bg:              #f6f7f9;
-  --surface:         #ffffff;
-  --card:            #ffffff;
-  --raised:          #eef0f3;
-  --border:          rgba(20, 23, 28, 0.09);
-  --border-strong:   rgba(20, 23, 28, 0.16);
-  --hover:           rgba(20, 23, 28, 0.03);
-
-  --text-primary:    #14171c;
-  --text-secondary:  #4b5360;
-  --text-tertiary:   #6b7380;
-
-  --accent:          #0d7466;
-  --accent-hover:    #0a5b50;
-  --on-accent:       #ffffff;
-  --accent-muted:    rgba(13, 116, 102, 0.08);
-  --accent-glow:     rgba(13, 116, 102, 0.16);
-
-  --gradient-primary: var(--accent);
-  --gradient-surface: var(--surface);
-  --shadow-card:     0 1px 2px rgba(20, 23, 28, 0.04);
-  --shadow-glow:     none;
-  --shadow-menu:     0 8px 24px rgba(20, 23, 28, 0.1);
-
-  --danger:          #dc2626;
-  --danger-muted:    rgba(220, 38, 38, 0.08);
-  --success:         #16a34a;
-  --success-muted:   rgba(22, 163, 74, 0.08);
-  --warning:         #b45309;
-  --warning-muted:   rgba(180, 83, 9, 0.08);
-
-  color-scheme: light;
-}
-
 :root {
-  --font: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font: 'Figtree Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-height: 56px;

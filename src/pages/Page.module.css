@@ -2,79 +2,128 @@
   width: 100%;
   max-width: 760px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 32px 24px 48px;
   display: grid;
-  gap: 16px;
+  gap: 20px;
   align-content: start;
 }
 
 .heading {
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .card {
   padding: 16px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Signed in: the day at the top, today's ring on the right */
+.dayHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.date {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.sub {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* Signed out */
+.guest {
+  max-width: 1080px;
+  gap: 40px;
 }
 
 .hero {
-  padding: 48px 0 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  align-items: center;
+  gap: 56px;
+  padding-top: 32px;
 }
 
-.hero h1 {
-  max-width: 560px;
-  font-size: 34px;
-  line-height: 1.15;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.hero p {
+.heroText h1 {
   max-width: 520px;
-  margin-top: 12px;
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 44px;
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.heroText p {
+  max-width: 480px;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.55;
   color: var(--text-secondary);
 }
 
 .cta {
-  height: 44px;
-  margin-top: 24px;
-  padding: 0 20px;
+  height: 48px;
+  margin-top: 28px;
+  padding: 0 24px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 24px;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 150ms var(--ease), transform 120ms var(--ease);
 }
 
 .cta:hover {
   background: var(--accent-hover);
 }
 
+.cta:active {
+  transform: scale(0.98);
+}
+
 .facts {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .fact {
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  padding: 20px;
+  border-radius: 20px;
   background: var(--surface);
+  border: 1px solid var(--border);
   color: var(--text-secondary);
 }
 
+.factIcon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--accent-muted);
+  color: var(--accent);
+}
+
 .fact h3 {
-  margin-top: 12px;
-  font-size: 15px;
-  font-weight: 500;
+  margin-top: 16px;
+  font-size: 16px;
+  font-weight: 650;
   color: var(--text-primary);
 }
 
@@ -84,20 +133,35 @@
   line-height: 1.5;
 }
 
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
 @media (max-width: 600px) {
   .main {
-    padding: 16px;
+    padding: 20px 16px 32px;
+  }
+
+  .guest {
+    gap: 28px;
   }
 
   .hero {
-    padding-top: 24px;
+    padding-top: 8px;
   }
 
-  .hero h1 {
-    font-size: 26px;
+  .heroText h1 {
+    font-size: 32px;
+  }
+
+  .date {
+    font-size: 22px;
   }
 
   .facts {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

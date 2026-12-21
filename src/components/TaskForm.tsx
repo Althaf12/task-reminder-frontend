@@ -88,12 +88,16 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
   }
 
   return (
-    <form className={styles.form} onSubmit={submit}>
+    <form
+      className={`${styles.form} ${compact ? styles.quick : ''} ${compact && expanded ? styles.quickOpen : ''}`}
+      onSubmit={submit}
+    >
+      {compact && <Plus className={styles.quickIcon} size={20} strokeWidth={2} aria-hidden="true" />}
       <input
         className={styles.title}
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        placeholder={task ? 'Title' : 'Add a task'}
+        placeholder={task ? 'Title' : compact ? 'What needs doing?' : 'Add a task'}
         maxLength={200}
         aria-label="Title"
         autoFocus={!compact}
