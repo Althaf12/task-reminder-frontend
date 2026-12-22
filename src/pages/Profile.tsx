@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Mail, Type } from 'lucide-react'
+import { BellRing, Mail, Type } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { getPreferences, listTasks, updatePreferences } from '../tasks/taskService'
 import { FONT_SIZE_OPTIONS, type FontSize, type Preferences } from '../tasks/types'
@@ -41,12 +41,12 @@ export default function Profile() {
       .catch(() => setPrefs(null))
   }, [])
 
-  const toggleDigest = async () => {
+  const toggle = async (key: 'dailyDigest' | 'reminderEmail') => {
     if (!prefs) return
     setSaving(true)
     setError(null)
     try {
-      setPrefs(await updatePreferences({ dailyDigest: !prefs.dailyDigest }))
+      setPrefs(await updatePreferences({ [key]: !prefs[key] }))
     } catch {
       setError('Could not save. Try again')
     } finally {
@@ -92,7 +92,26 @@ export default function Profile() {
             aria-checked={prefs?.dailyDigest ?? false}
             aria-labelledby="digest-label"
             className={p.switch}
-            onClick={toggleDigest}
+            onClick={() => toggle('dailyDigest')}
+            disabled={!prefs || saving}
+          >
+            <span className={p.knob} />
+          </button>
+        </div>
+
+        <div className={p.setting}>
+          <BellRing size={18} strokeWidth={1.5} className={p.settingIcon} aria-hidden="true" />
+          <div className={p.settingText}>
+            <strong id="reminder-email-label">Reminder emails</strong>
+            <span>A reminder that comes due while Task Reminder is closed is sent to your email</span>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={prefs?.reminderEmail ?? false}
+            aria-labelledby="reminder-email-label"
+            className={p.switch}
+            onClick={() => toggle('reminderEmail')}
             disabled={!prefs || saving}
           >
             <span className={p.knob} />

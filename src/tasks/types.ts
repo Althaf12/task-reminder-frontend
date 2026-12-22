@@ -49,6 +49,8 @@ export interface Preferences {
   /** "09:00:00" */
   digestTime: string
   fontSize: FontSize
+  /** Email a reminder the app has not shown, at its time */
+  reminderEmail: boolean
 }
 
 /** Text size, with the same codes as Expense Tracker: 1rem is 13, 14 or 15px */

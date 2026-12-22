@@ -22,7 +22,8 @@ function byCategory(list: DueReminder[]): DueReminder[] {
 
 /**
  * Checks for due reminders every minute while the app is open and shows them in the corner, plus a
- * system notification when the browser allows it. Reminders while the app is closed come later.
+ * system notification when the browser allows it. What it shows counts as delivered; reminders it never
+ * shows (the app was closed) are emailed by the backend.
  */
 export default function ReminderWatcher() {
   const { isGuest, isAuthChecked } = useAuth()
