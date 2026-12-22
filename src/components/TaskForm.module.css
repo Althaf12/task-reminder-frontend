@@ -19,12 +19,12 @@
 .title {
   height: 44px;
   padding: 0 12px;
-  font-size: 15px;
+  font-size: 1.1538rem;
 }
 
 .notes {
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: 1.0769rem;
   line-height: 1.5;
   resize: vertical;
 }
@@ -47,7 +47,7 @@
 .field {
   display: grid;
   gap: 4px;
-  font-size: 13px;
+  font-size: 1rem;
   color: var(--text-secondary);
 }
 
@@ -55,7 +55,7 @@
 .field select {
   height: 40px;
   padding: 0 10px;
-  font-size: 14px;
+  font-size: 1.0769rem;
   color-scheme: light dark;
 }
 
@@ -65,7 +65,7 @@
 }
 
 .label {
-  font-size: 13px;
+  font-size: 1rem;
   color: var(--text-secondary);
 }
 
@@ -85,7 +85,7 @@
   background: var(--bg);
   color: var(--text-primary);
   font: inherit;
-  font-size: 14px;
+  font-size: 1.0769rem;
   color-scheme: light dark;
   transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
 }
@@ -121,7 +121,7 @@
   padding: 0 10px 0 6px;
   border-radius: 10px;
   font: inherit;
-  font-size: 14px;
+  font-size: 1.0769rem;
   color: var(--accent);
 }
 
@@ -139,7 +139,7 @@
   border-radius: 10px;
   background: var(--danger-muted);
   color: var(--danger);
-  font-size: 13px;
+  font-size: 1rem;
 }
 
 .actions {
@@ -153,8 +153,8 @@
   height: 40px;
   padding: 0 18px;
   border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 1.0769rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 150ms var(--ease), opacity 150ms var(--ease);
 }
@@ -210,7 +210,7 @@
   border-color: var(--border);
   background: var(--surface);
   box-shadow: var(--shadow-card);
-  font-size: 16px;
+  font-size: 1.2308rem;
 }
 
 .quick .title::placeholder {

@@ -51,23 +51,23 @@
   color-scheme: light;
 }
 
-/* Planner, dark */
+/* Planner, dark: neutral graphite, so only the teal and the sun carry colour */
 [data-theme='dark'] {
-  --bg:              #0c1615;
-  --surface:         #12201e;
-  --card:            #12201e;
-  --raised:          #1a2b29;
-  --border:          rgba(231, 240, 238, 0.08);
-  --border-strong:   rgba(231, 240, 238, 0.15);
-  --hover:           rgba(231, 240, 238, 0.04);
+  --bg:              #131417;
+  --surface:         #1b1c20;
+  --card:            #1b1c20;
+  --raised:          #25262b;
+  --border:          rgba(236, 237, 241, 0.08);
+  --border-strong:   rgba(236, 237, 241, 0.15);
+  --hover:           rgba(236, 237, 241, 0.05);
 
-  --text-primary:    #e7f0ee;
-  --text-secondary:  #a3b4b1;
-  --text-tertiary:   #7f918e;
+  --text-primary:    #ecedf1;
+  --text-secondary:  #aeb0b8;
+  --text-tertiary:   #8a8d96;
 
   --accent:          #3cc7b1;
   --accent-hover:    #6fd8c7;
-  --on-accent:       #06231f;
+  --on-accent:       #0d1f1c;
   --accent-muted:    rgba(60, 199, 177, 0.12);
   --accent-glow:     rgba(60, 199, 177, 0.22);
 
@@ -92,8 +92,9 @@
 }
 
 :root {
-  --font: 'Figtree Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Sora, as in Expense Tracker; figures use its tabular numerals instead of a mono face */
+  --font: 'Sora Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-height: 56px;
   --bottom-nav-height: 64px;
@@ -101,7 +102,8 @@
 
 html {
   font-family: var(--font);
-  font-size: 15px;
+  /* 1rem is 13px; the text size setting moves it to 14px (M) or 15px (L), as in Expense Tracker */
+  font-size: 81.25%;
   line-height: 1.55;
   font-weight: 400;
   font-synthesis: none;
@@ -111,6 +113,8 @@ html {
 }
 
 body {
+  font-size: 1.0769rem;
+  font-variant-numeric: tabular-nums;
   background: var(--bg);
   color: var(--text-primary);
   min-width: 320px;

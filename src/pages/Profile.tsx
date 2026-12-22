@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Mail } from 'lucide-react'
+import { Mail, Type } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { getPreferences, listTasks, updatePreferences } from '../tasks/taskService'
-import type { Preferences } from '../tasks/types'
+import { FONT_SIZE_OPTIONS, type FontSize, type Preferences } from '../tasks/types'
+import { useTextSize } from '../context/TextSizeContext'
 import { MAIN_SITE_URL } from '../auth/config'
 import styles from './Page.module.css'
 import p from './Profile.module.css'
@@ -19,6 +20,17 @@ export default function Profile() {
   const [prefs, setPrefs] = useState<Preferences | null>(null)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const { fontSize, setFontSize } = useTextSize()
+  const [sizeError, setSizeError] = useState<string | null>(null)
+
+  const chooseSize = async (size: FontSize) => {
+    setSizeError(null)
+    try {
+      await setFontSize(size)
+    } catch {
+      setSizeError('Could not save. Try again')
+    }
+  }
 
   useEffect(() => {
     listTasks()
@@ -85,6 +97,29 @@ export default function Profile() {
           >
             <span className={p.knob} />
           </button>
+        </div>
+
+        <div className={p.setting}>
+          <Type size={18} strokeWidth={1.5} className={p.settingIcon} aria-hidden="true" />
+          <div className={p.settingText}>
+            <strong id="size-label">Text size</strong>
+            <span>Saved to your account, so it follows you to other devices</span>
+            {sizeError && <span className={p.error}>{sizeError}</span>}
+          </div>
+          <div className={p.sizes} role="radiogroup" aria-labelledby="size-label">
+            {FONT_SIZE_OPTIONS.map((option) => (
+              <button
+                key={option.code}
+                type="button"
+                role="radio"
+                aria-checked={fontSize === option.code}
+                className={p.size}
+                onClick={() => chooseSize(option.code)}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

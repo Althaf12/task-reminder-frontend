@@ -6,13 +6,13 @@
 }
 
 .grid dt {
-  font-size: 13px;
+  font-size: 1rem;
   color: var(--text-secondary);
 }
 
 .grid dd {
   margin: 4px 0 0;
-  font-size: 15px;
+  font-size: 1.1538rem;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
@@ -29,7 +29,7 @@
   align-items: center;
   padding: 0 16px;
   border-radius: 8px;
-  font-size: 14px;
+  font-size: 1.0769rem;
   cursor: pointer;
   text-decoration: none;
 }
@@ -76,12 +76,12 @@
 }
 
 .settingText strong {
-  font-size: 15px;
+  font-size: 1.1538rem;
   font-weight: 500;
 }
 
 .settingText span {
-  font-size: 13px;
+  font-size: 1rem;
   color: var(--text-secondary);
 }
 
@@ -127,4 +127,58 @@
 
 .switch[aria-checked='true'] .knob {
   transform: translateX(16px);
+}
+
+/* Settings in one card, separated by a hairline */
+.setting + .setting {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sizes {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 10px;
+  background: var(--raised);
+}
+
+.size {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.size:hover {
+  color: var(--text-primary);
+}
+
+.size[aria-checked='true'] {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.size:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (max-width: 600px) {
+  .setting:has(.sizes) {
+    grid-template-columns: 18px 1fr;
+  }
+
+  .setting .sizes {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
 }

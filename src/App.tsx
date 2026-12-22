@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom'
 import { AuthProvider, useAuth } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { TasksProvider } from './context/TasksContext'
+import { TextSizeProvider } from './context/TextSizeContext'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
 import ReminderWatcher from './components/ReminderWatcher'
@@ -25,31 +26,33 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <TasksProvider>
-          <UserSync />
-          <Layout>
-            <Routes>
-              <Route path="/" element={<Tasks />} />
-              <Route
-                path="/done"
-                element={
-                  <ProtectedRoute>
-                    <Done />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/profile"
-                element={
-                  <ProtectedRoute>
-                    <Profile />
-                  </ProtectedRoute>
-                }
-              />
-            </Routes>
-          </Layout>
-          <ReminderWatcher />
-        </TasksProvider>
+        <TextSizeProvider>
+          <TasksProvider>
+            <UserSync />
+            <Layout>
+              <Routes>
+                <Route path="/" element={<Tasks />} />
+                <Route
+                  path="/done"
+                  element={
+                    <ProtectedRoute>
+                      <Done />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/profile"
+                  element={
+                    <ProtectedRoute>
+                      <Profile />
+                    </ProtectedRoute>
+                  }
+                />
+              </Routes>
+            </Layout>
+            <ReminderWatcher />
+          </TasksProvider>
+        </TextSizeProvider>
       </AuthProvider>
     </ThemeProvider>
   )
