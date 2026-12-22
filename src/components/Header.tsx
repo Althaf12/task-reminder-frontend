@@ -23,6 +23,9 @@ export default function Header({ isPhone = false, showBrand = false }: HeaderPro
   const { theme, toggleTheme } = useTheme()
   const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  // The photo that failed to load, so the initial shows instead of a broken image.
+  const [brokenImage, setBrokenImage] = useState<string | null>(null)
+  const image = session?.profileImageUrl !== brokenImage ? session?.profileImageUrl : undefined
   const menuRef = useRef<HTMLDivElement>(null)
 
   const themeLabel = theme === 'dark' ? 'Use light theme' : 'Use dark theme'
@@ -74,8 +77,8 @@ export default function Header({ isPhone = false, showBrand = false }: HeaderPro
               aria-label="Account menu"
               aria-expanded={menuOpen}
             >
-              {session?.profileImageUrl ? (
-                <img src={session.profileImageUrl} alt="" />
+              {image ? (
+                <img src={image} alt="" referrerPolicy="no-referrer" onError={() => setBrokenImage(image)} />
               ) : (
                 (session?.username ?? '?').charAt(0).toUpperCase()
               )}
