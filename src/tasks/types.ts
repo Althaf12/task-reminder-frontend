@@ -45,7 +45,17 @@ export interface Preferences {
   dailyDigest: boolean
   /** "09:00:00" */
   digestTime: string
+  fontSize: FontSize
 }
+
+/** Text size, with the same codes as Expense Tracker: 1rem is 13, 14 or 15px */
+export type FontSize = 'S' | 'M' | 'L'
+
+export const FONT_SIZE_OPTIONS: { code: FontSize; label: string }[] = [
+  { code: 'S', label: 'Small' },
+  { code: 'M', label: 'Medium' },
+  { code: 'L', label: 'Large' },
+]
 
 export const MAX_REMINDERS = 10
 

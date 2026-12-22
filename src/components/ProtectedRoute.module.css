@@ -25,7 +25,7 @@
 .loadingText {
   margin-top: 1rem;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 1.0962rem;
 }
 
 /* ─── Login Required ─────── */
@@ -35,8 +35,8 @@
 }
 
 .heading {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.7308rem;
+  font-weight: 500;
   margin: 0 0 0.5rem;
   color: var(--text-primary);
 }
@@ -44,7 +44,7 @@
 .subtext {
   color: var(--text-secondary);
   margin: 0 0 1.5rem;
-  font-size: 0.95rem;
+  font-size: 1.0962rem;
 }
 
 .loginBtn {
@@ -53,8 +53,8 @@
   border: none;
   padding: 0.75rem 2rem;
   border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.1538rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background 0.2s, transform 0.15s;
 }

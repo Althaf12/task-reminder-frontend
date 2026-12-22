@@ -28,7 +28,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
-  font-size: 14px;
+  font-size: 1.0769rem;
   font-weight: 650;
   color: var(--text-primary);
 }
@@ -47,7 +47,7 @@
 }
 
 .count {
-  font-size: 13px;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
@@ -94,7 +94,7 @@
 
 .muted {
   padding: 24px 0;
-  font-size: 14px;
+  font-size: 1.0769rem;
   color: var(--text-secondary);
 }
 
@@ -103,7 +103,7 @@
   border: 1.5px dashed var(--border-strong);
   border-radius: 16px;
   text-align: center;
-  font-size: 15px;
+  font-size: 1.1538rem;
   color: var(--text-secondary);
 }
 
@@ -113,7 +113,7 @@
   border-radius: 10px;
   background: var(--danger-muted);
   color: var(--danger);
-  font-size: 14px;
+  font-size: 1.0769rem;
 }
 
 .overlay {
@@ -138,8 +138,8 @@
 
 .dialogTitle {
   margin-bottom: 16px;
-  font-size: 19px;
-  font-weight: 700;
+  font-size: 1.4615rem;
+  font-weight: 600;
 }
 
 @media (max-width: 600px) {

@@ -9,8 +9,8 @@
 }
 
 .heading {
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 1.8462rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -31,15 +31,15 @@
 }
 
 .date {
-  font-size: 28px;
+  font-size: 2.1538rem;
   line-height: 1.15;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
 }
 
 .sub {
   margin-top: 4px;
-  font-size: 15px;
+  font-size: 1.1538rem;
   color: var(--text-secondary);
 }
 
@@ -59,9 +59,9 @@
 
 .heroText h1 {
   max-width: 520px;
-  font-size: 44px;
+  font-size: 3.3846rem;
   line-height: 1.08;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
@@ -69,7 +69,7 @@
 .heroText p {
   max-width: 480px;
   margin-top: 16px;
-  font-size: 17px;
+  font-size: 1.3077rem;
   line-height: 1.55;
   color: var(--text-secondary);
 }
@@ -82,8 +82,8 @@
   border-radius: 24px;
   background: var(--accent);
   color: var(--on-accent);
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 1.2308rem;
+  font-weight: 500;
   cursor: pointer;
   transition: background-color 150ms var(--ease), transform 120ms var(--ease);
 }
@@ -122,14 +122,14 @@
 
 .fact h3 {
   margin-top: 16px;
-  font-size: 16px;
+  font-size: 1.2308rem;
   font-weight: 650;
   color: var(--text-primary);
 }
 
 .fact p {
   margin-top: 4px;
-  font-size: 14px;
+  font-size: 1.0769rem;
   line-height: 1.5;
 }
 
@@ -154,11 +154,11 @@
   }
 
   .heroText h1 {
-    font-size: 32px;
+    font-size: 2.4615rem;
   }
 
   .date {
-    font-size: 22px;
+    font-size: 1.6923rem;
   }
 
   .facts {

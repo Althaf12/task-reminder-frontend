@@ -92,7 +92,7 @@
 }
 
 .title {
-  font-size: 15px;
+  font-size: 1.1538rem;
   line-height: 22px;
   font-weight: 500;
   color: var(--text-primary);
@@ -121,7 +121,7 @@
 
 .notes {
   margin-top: 2px;
-  font-size: 14px;
+  font-size: 1.0769rem;
   line-height: 1.5;
   color: var(--text-secondary);
   white-space: pre-wrap;
@@ -133,7 +133,7 @@
   flex-wrap: wrap;
   gap: 4px 16px;
   margin-top: 4px;
-  font-size: 13px;
+  font-size: 1rem;
   color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
 }
