@@ -1,4 +1,7 @@
-import { Bell, Calendar, Link2, Pencil, RotateCcw, Tag, Trash2 } from 'lucide-react'
+import { useState } from 'react'
+import { Bell, Calendar, Link2, ListChecks, Pencil, Repeat, RotateCcw, Tag, Trash2, UserRound, Users } from 'lucide-react'
+import { useLists } from '../context/ListsContext'
+import { describeRepeat } from '../tasks/recurrence'
 import { nextReminder, waitingOn, type Task } from '../tasks/types'
 import { formatWhen, isOverdue } from '../tasks/time'
 import styles from './TaskItem.module.css'
@@ -12,9 +15,26 @@ interface Props {
   completing?: boolean
   /** Show the category, when the list is not already stacked by it */
   showCategory?: boolean
+  /** Show which shared list it is on (not on that list's own page) */
+  showList?: boolean
+  onChecklistToggle?: (task: Task, itemId: string) => void
 }
 
-export default function TaskItem({ task, onToggle, onEdit, onDelete, completing = false, showCategory = true }: Props) {
+export default function TaskItem({
+  task,
+  onToggle,
+  onEdit,
+  onDelete,
+  completing = false,
+  showCategory = true,
+  showList = true,
+  onChecklistToggle,
+}: Props) {
+  const { listOf, nameOf } = useLists()
+  const [stepsOpen, setStepsOpen] = useState(false)
+  const stepsDone = task.checklist.filter((i) => i.done).length
+  const list = listOf(task.listId)
+  const assignee = nameOf(task.listId, task.assigneeId)
   const done = task.status === 'DONE'
   const checked = done || completing
   const overdue = !done && isOverdue(task.dueAt)
@@ -43,10 +63,40 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete, completing 
         </div>
         {task.notes && <p className={styles.notes}>{task.notes}</p>}
         <div className={styles.meta}>
+          {task.checklist.length > 0 && (
+            <button
+              type="button"
+              className={styles.steps}
+              onClick={() => setStepsOpen((o) => !o)}
+              aria-expanded={stepsOpen}
+              title={stepsOpen ? 'Hide checklist' : 'Show checklist'}
+            >
+              <ListChecks size={14} strokeWidth={1.5} />
+              {stepsDone}/{task.checklist.length}
+            </button>
+          )}
           {waiting.length > 0 && (
             <span className={styles.waiting} title="Not done yet">
               <Link2 size={14} strokeWidth={1.5} />
               Waiting on {waiting.map((d) => d.title).join(', ')}
+            </span>
+          )}
+          {task.repeat && (
+            <span>
+              <Repeat size={14} strokeWidth={1.5} />
+              {describeRepeat(task.repeat)}
+            </span>
+          )}
+          {showList && list && (
+            <span>
+              <Users size={14} strokeWidth={1.5} />
+              {list.name}
+            </span>
+          )}
+          {assignee && (
+            <span className={styles.assignee}>
+              <UserRound size={14} strokeWidth={1.5} />
+              {assignee}
             </span>
           )}
           {showCategory && task.category && (
@@ -70,6 +120,23 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete, completing 
             </span>
           )}
         </div>
+        {stepsOpen && (
+          <ul className={styles.checklist}>
+            {task.checklist.map((i) => (
+              <li key={i.id}>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={i.done}
+                    disabled={!onChecklistToggle}
+                    onChange={() => onChecklistToggle?.(task, i.id)}
+                  />
+                  <span className={i.done ? styles.stepDone : undefined}>{i.title}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <div className={styles.actions}>

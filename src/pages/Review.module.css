@@ -1,0 +1,319 @@
+.error {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--danger-muted);
+  color: var(--danger);
+}
+
+/* The streak: the one bright thing on the page */
+.streak {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.flame {
+  flex: none;
+  color: var(--text-tertiary);
+}
+
+.flame.lit {
+  color: var(--sun-ink);
+  fill: var(--sun);
+}
+
+.streakNum {
+  font-size: 2.1538rem;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  font-variant-numeric: tabular-nums;
+}
+
+.streakText {
+  margin-top: 2px;
+  color: var(--text-secondary);
+}
+
+.bestStreak {
+  margin-left: auto;
+  align-self: flex-start;
+  font-size: 1rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tile {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.tileLabel {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.tileNum {
+  font-size: 1.8462rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tileNote {
+  font-size: 0.9231rem;
+  color: var(--text-tertiary);
+}
+
+.chartHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sectionHead {
+  font-size: 1.1538rem;
+  font-weight: 600;
+}
+
+.chartHead .sectionHead {
+  margin: 0;
+}
+
+section > .sectionHead {
+  margin-bottom: 8px;
+}
+
+.tableBtn {
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.9231rem;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.tableBtn:hover {
+  background: var(--hover);
+}
+
+/* Seven bars on a quiet baseline */
+.chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  height: 200px;
+}
+
+.col {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  gap: 4px;
+  padding: 0 4px;
+  border-radius: 8px;
+  cursor: default;
+}
+
+.col:hover {
+  background: var(--hover);
+}
+
+.value {
+  font-size: 0.9231rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  width: 100%;
+  max-width: 40px;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: var(--chart);
+}
+
+.zero {
+  width: 100%;
+  height: 2px;
+  background: var(--border-strong);
+}
+
+.day {
+  font-size: 0.9231rem;
+  color: var(--text-tertiary);
+}
+
+.day.today {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.tip {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  font-size: 0.9231rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tip strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.table th {
+  font-size: 0.9231rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.table td:last-child,
+.table th:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Categories as a ranked list with thin bars */
+.ranks {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.rank {
+  display: grid;
+  grid-template-columns: minmax(80px, 160px) 1fr 32px;
+  align-items: center;
+  gap: 12px;
+}
+
+.rankName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rankTrack {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--hover);
+}
+
+.rankBar {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--chart);
+}
+
+.rankNum {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.note {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.slipped {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  list-style: none;
+}
+
+.slipped li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.when {
+  flex: none;
+  color: var(--danger);
+  font-size: 1rem;
+}
+
+.link {
+  justify-self: start;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .streak {
+    flex-wrap: wrap;
+  }
+
+  .bestStreak {
+    margin-left: 0;
+    width: 100%;
+    padding-left: 44px;
+  }
+}

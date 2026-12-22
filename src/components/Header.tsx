@@ -9,6 +9,9 @@ import styles from './Header.module.css'
 
 const TITLES: Record<string, string> = {
   '/': 'Tasks',
+  '/calendar': 'Calendar',
+  '/lists': 'Shared lists',
+  '/review': 'Your week',
   '/done': 'Done',
   '/profile': 'Profile',
 }
@@ -56,7 +59,7 @@ export default function Header({ isPhone = false, showBrand = false }: HeaderPro
           </Link>
         )}
         {!isGuest && isPhone && (
-          <h1 className={styles.title}>{TITLES[location.pathname] ?? 'Tasks'}</h1>
+          <h1 className={styles.title}>{TITLES[location.pathname] ?? (location.pathname.startsWith('/lists/') ? 'Shared list' : 'Tasks')}</h1>
         )}
       </div>
 

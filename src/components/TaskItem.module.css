@@ -179,3 +179,54 @@
 .waiting {
   color: var(--warning);
 }
+
+.assignee {
+  color: var(--text-secondary);
+}
+
+/* The checklist count opens the steps */
+.steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -2px -6px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.steps:hover {
+  background: var(--accent-muted);
+}
+
+.checklist {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  list-style: none;
+}
+
+.checklist label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.0769rem;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.checklist input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.stepDone {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}

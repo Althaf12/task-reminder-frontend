@@ -220,56 +220,109 @@
   background: var(--hover);
 }
 
-@media (max-width: 600px) {
-  .row {
-    grid-template-columns: 1fr;
-  }
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
-/* Quick add on the Tasks page: one big rounded field that opens into the details */
-.quick {
-  position: relative;
+/* The custom repeat rule */
+.repeatBox {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--raised);
 }
 
-.quickIcon {
-  position: absolute;
-  left: 18px;
-  top: 16px;
-  color: var(--accent);
-  pointer-events: none;
+.repeatRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.0769rem;
+  color: var(--text-secondary);
 }
 
-.quick .title {
-  height: 52px;
-  padding: 0 20px 0 50px;
-  border-radius: 26px;
-  border-color: var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
-  font-size: 1.2308rem;
+.repeatRow input,
+.repeatRow select {
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-primary);
+  font: inherit;
+  color-scheme: light dark;
 }
 
-.quick .title::placeholder {
+.repeatRow input {
+  width: 64px;
+}
+
+.days {
+  display: flex;
+  gap: 6px;
+}
+
+.day {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.day[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Checklist steps */
+.step {
+  display: grid;
+  grid-template-columns: 16px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+}
+
+.step input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.stepPlus {
   color: var(--text-tertiary);
 }
 
-.quickOpen {
-  padding: 8px 12px 12px;
-  border: 1px solid var(--border);
-  border-radius: 28px;
-  background: var(--surface);
-  box-shadow: var(--shadow-menu);
-}
-
-.quickOpen .quickIcon {
-  left: 30px;
-  top: 24px;
-}
-
-.quickOpen .title {
-  margin: 0 -4px;
-  width: calc(100% + 8px);
-  box-shadow: none;
-  border-color: transparent;
+.stepText {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   background: var(--bg);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1.0769rem;
+  transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+}
+
+.stepText:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+@media (max-width: 600px) {
+  .row,
+  .pair {
+    grid-template-columns: 1fr;
+  }
 }

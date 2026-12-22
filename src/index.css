@@ -35,6 +35,9 @@
   --sun-muted:       rgba(255, 207, 58, 0.24);
   --sun-ink:         #7a5800;
 
+  /* Charts: checked for contrast, lightness and chroma on this surface */
+  --chart:           #008a76;
+
   --gradient-primary: var(--accent);
   --gradient-surface: var(--surface);
   --shadow-card:     0 1px 2px rgba(17, 32, 29, 0.05), 0 4px 12px rgba(17, 32, 29, 0.04);
@@ -74,6 +77,8 @@
   --sun:             #ffd23f;
   --sun-muted:       rgba(255, 210, 63, 0.14);
   --sun-ink:         #ffd23f;
+
+  --chart:           #33b5a0;
 
   --gradient-primary: var(--accent);
   --gradient-surface: var(--surface);

@@ -43,6 +43,28 @@
   color: var(--text-secondary);
 }
 
+.streakChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 14px;
+  background: var(--sun-muted);
+  color: var(--sun-ink);
+  font-size: 0.9231rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.streakChip svg {
+  fill: var(--sun);
+}
+
+.streakChip:hover {
+  text-decoration: underline;
+}
+
 /* Signed out */
 .guest {
   max-width: 1080px;

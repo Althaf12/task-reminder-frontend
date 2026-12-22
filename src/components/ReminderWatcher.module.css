@@ -90,3 +90,34 @@
     bottom: 88px;
   }
 }
+
+.card {
+  flex-wrap: wrap;
+}
+
+/* Snooze choices open under the card's text */
+.snooze {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 28px;
+}
+
+.snoozeBtn {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 15px;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.snoozeBtn:hover {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}

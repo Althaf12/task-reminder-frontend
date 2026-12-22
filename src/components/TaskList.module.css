@@ -116,32 +116,6 @@
   font-size: 1.0769rem;
 }
 
-.overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 300;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgba(10, 22, 20, 0.5);
-}
-
-.dialog {
-  width: 100%;
-  max-width: 560px;
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: var(--shadow-menu);
-}
-
-.dialogTitle {
-  margin-bottom: 16px;
-  font-size: 1.4615rem;
-  font-weight: 600;
-}
-
 @media (max-width: 600px) {
   .timeline {
     padding-left: 24px;

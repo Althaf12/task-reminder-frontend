@@ -1,0 +1,288 @@
+.create {
+  display: flex;
+  gap: 8px;
+}
+
+.create input,
+.linkRow input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1.0769rem;
+}
+
+.create input:focus,
+.linkRow input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+.create button,
+.linkRow button {
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 1.0769rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.create button:hover:not(:disabled),
+.linkRow button:hover {
+  background: var(--accent-hover);
+}
+
+.create button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.create .quiet,
+.quiet {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.create .quiet {
+  height: 44px;
+  border-radius: 22px;
+}
+
+.create .quiet:hover,
+.quiet:hover {
+  background: var(--hover);
+}
+
+.error {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--danger-muted);
+  color: var(--danger);
+}
+
+.emptyCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  color: var(--text-secondary);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  list-style: none;
+}
+
+.cardLink {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: border-color 150ms var(--ease);
+}
+
+.cardLink:hover {
+  border-color: var(--border-strong);
+}
+
+.cardName {
+  font-size: 1.2308rem;
+  font-weight: 600;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.faces {
+  display: flex;
+}
+
+.faces .face + .face {
+  margin-left: -6px;
+}
+
+.face {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-muted);
+  box-shadow: 0 0 0 2px var(--surface);
+  color: var(--accent);
+  font-size: 0.8462rem;
+  font-weight: 600;
+}
+
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--text-primary);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.iconBtn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.iconBtn:hover {
+  background: var(--hover);
+  color: var(--text-primary);
+}
+
+.sectionHead {
+  margin-bottom: 8px;
+  font-size: 1.1538rem;
+  font-weight: 600;
+}
+
+.members {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+}
+
+.member {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.memberName {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ownerTag {
+  font-size: 0.9231rem;
+  color: var(--text-tertiary);
+}
+
+.invite {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.inviteText {
+  display: grid;
+  gap: 2px;
+}
+
+.inviteText strong {
+  font-weight: 500;
+}
+
+.inviteText span {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.linkRow {
+  display: flex;
+  gap: 8px;
+}
+
+.linkRow input {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.inviteActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.danger {
+  justify-self: start;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: none;
+  color: var(--danger);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+
+.danger:hover {
+  background: var(--danger-muted);
+}

@@ -34,3 +34,15 @@ export function formatWhen(iso: string): string {
 export function isOverdue(iso: string | null): boolean {
   return !!iso && new Date(iso).getTime() < Date.now()
 }
+
+/** Snooze choices: 10 minutes, an hour, tonight at 8 (while that is still ahead), tomorrow at 9. */
+export function snoozeChoices(now = new Date()): { label: string; until: Date }[] {
+  const tonight = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 20, 0)
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 9, 0)
+  return [
+    { label: '10 minutes', until: new Date(now.getTime() + 10 * 60_000) },
+    { label: '1 hour', until: new Date(now.getTime() + 60 * 60_000) },
+    ...(tonight.getTime() - now.getTime() > 60 * 60_000 ? [{ label: 'Tonight, 8 pm', until: tonight }] : []),
+    { label: 'Tomorrow, 9 am', until: tomorrow },
+  ]
+}

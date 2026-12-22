@@ -5,6 +5,7 @@ import { getPreferences, listTasks, updatePreferences } from '../tasks/taskServi
 import { FONT_SIZE_OPTIONS, type FontSize, type Preferences } from '../tasks/types'
 import { useTextSize } from '../context/TextSizeContext'
 import { MAIN_SITE_URL } from '../auth/config'
+import CalendarSettings from '../components/CalendarSettings'
 import styles from './Page.module.css'
 import p from './Profile.module.css'
 
@@ -140,6 +141,10 @@ export default function Profile() {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className={styles.card}>
+        <CalendarSettings />
       </div>
 
       <div className={p.actions}>

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bell, Check, X } from 'lucide-react'
+import { AlarmClock, Bell, Check, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useTasks } from '../context/TasksContext'
-import { completeTask, dismissReminder, dueReminders } from '../tasks/taskService'
+import { completeTask, dismissReminder, dueReminders, snoozeReminder } from '../tasks/taskService'
 import type { DueReminder } from '../tasks/types'
-import { formatWhen } from '../tasks/time'
+import { formatWhen, snoozeChoices } from '../tasks/time'
 import styles from './ReminderWatcher.module.css'
 
 const POLL_MS = 60_000
@@ -29,6 +29,7 @@ export default function ReminderWatcher() {
   const { isGuest, isAuthChecked } = useAuth()
   const { version, changed } = useTasks()
   const [due, setDue] = useState<DueReminder[]>([])
+  const [snoozing, setSnoozing] = useState<string | null>(null)
   const notified = useRef(new Set<string>())
   const [permission, setPermission] = useState<NotificationPermission | 'unsupported'>(() =>
     'Notification' in window ? Notification.permission : 'unsupported',
@@ -63,6 +64,16 @@ export default function ReminderWatcher() {
 
   if (isGuest || due.length === 0) return null
 
+  const snooze = async (reminder: DueReminder, until: Date) => {
+    setSnoozing(null)
+    setDue((list) => list.filter((r) => r.id !== reminder.id))
+    try {
+      await snoozeReminder(reminder.id, until)
+    } finally {
+      changed()
+    }
+  }
+
   const act = async (reminder: DueReminder, action: 'done' | 'dismiss') => {
     // Done closes every reminder of the task; dismiss closes this one
     setDue((list) => list.filter((r) => (action === 'done' ? r.task.id !== reminder.task.id : r.id !== reminder.id)))
@@ -85,9 +96,27 @@ export default function ReminderWatcher() {
           <button className={styles.btn} onClick={() => act(t, 'done')} title="Mark as done" aria-label="Mark as done">
             <Check size={16} strokeWidth={1.5} />
           </button>
+          <button
+            className={styles.btn}
+            onClick={() => setSnoozing((s) => (s === t.id ? null : t.id))}
+            title="Snooze"
+            aria-label="Snooze"
+            aria-expanded={snoozing === t.id}
+          >
+            <AlarmClock size={16} strokeWidth={1.5} />
+          </button>
           <button className={styles.btn} onClick={() => act(t, 'dismiss')} title="Dismiss" aria-label="Dismiss">
             <X size={16} strokeWidth={1.5} />
           </button>
+          {snoozing === t.id && (
+            <div className={styles.snooze} role="group" aria-label="Snooze until">
+              {snoozeChoices().map((c) => (
+                <button key={c.label} className={styles.snoozeBtn} onClick={() => snooze(t, c.until)}>
+                  {c.label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       ))}
       {due.length > 3 && <div className={styles.more}>{due.length - 3} more due</div>}
