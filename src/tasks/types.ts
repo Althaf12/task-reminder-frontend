@@ -13,6 +13,8 @@ export interface Task {
   id: string
   title: string
   notes: string | null
+  /** The user's own grouping (Household, Office, ...), or null */
+  category: string | null
   priority: Priority
   status: TaskStatus
   dueAt: string | null
@@ -27,6 +29,7 @@ export interface Task {
 export interface TaskInput {
   title: string
   notes?: string | null
+  category?: string | null
   priority?: Priority
   dueAt?: string | null
   /** The full list of reminder times. Times left out are removed. */
@@ -58,6 +61,7 @@ export const FONT_SIZE_OPTIONS: { code: FontSize; label: string }[] = [
 ]
 
 export const MAX_REMINDERS = 10
+export const MAX_CATEGORY = 50
 
 /** The next reminder still to come, if any. */
 export function nextReminder(task: Task, now = Date.now()): Reminder | undefined {

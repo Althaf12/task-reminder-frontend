@@ -10,7 +10,14 @@ import styles from './ReminderWatcher.module.css'
 const POLL_MS = 60_000
 
 function describe(r: DueReminder): string {
-  return r.task.dueAt ? `Due ${formatWhen(r.task.dueAt)}` : `Reminder ${formatWhen(r.remindAt)}`
+  const when = r.task.dueAt ? `Due ${formatWhen(r.task.dueAt)}` : `Reminder ${formatWhen(r.remindAt)}`
+  return r.task.category ? `${r.task.category} · ${when}` : when
+}
+
+/** Reminders of one category sit together, A to Z, those without one last. */
+function byCategory(list: DueReminder[]): DueReminder[] {
+  const key = (r: DueReminder) => r.task.category ?? '\uffff'
+  return [...list].sort((a, b) => key(a).localeCompare(key(b), undefined, { sensitivity: 'base' }))
 }
 
 /**
@@ -33,7 +40,7 @@ export default function ReminderWatcher() {
       try {
         const list = await dueReminders()
         if (cancelled) return
-        setDue(list)
+        setDue(byCategory(list))
         for (const r of list) {
           if (notified.current.has(r.id)) continue
           notified.current.add(r.id)

@@ -25,6 +25,11 @@ export function reopenTask(id: string): Promise<Task> {
   return authFetch<Task>(`/v1/tasks/${id}/reopen`, { method: 'POST' })
 }
 
+/** The categories the user has used, A to Z */
+export function listCategories(): Promise<string[]> {
+  return authFetch<string[]>('/v1/categories')
+}
+
 export function dueReminders(): Promise<DueReminder[]> {
   return authFetch<DueReminder[]>('/v1/reminders/due')
 }

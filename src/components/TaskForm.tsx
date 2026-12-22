@@ -1,6 +1,7 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useId, useState, type FormEvent } from 'react'
 import { Bell, Plus, X } from 'lucide-react'
-import { MAX_REMINDERS, type Priority, type Task, type TaskInput } from '../tasks/types'
+import { listCategories } from '../tasks/taskService'
+import { MAX_CATEGORY, MAX_REMINDERS, type Priority, type Task, type TaskInput } from '../tasks/types'
 import { fromLocalInput, toLocalInput } from '../tasks/time'
 import styles from './TaskForm.module.css'
 
@@ -52,6 +53,8 @@ const PRIORITIES: { value: Priority; label: string }[] = [
 export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compact = false }: Props) {
   const [title, setTitle] = useState(task?.title ?? '')
   const [notes, setNotes] = useState(task?.notes ?? '')
+  const [category, setCategory] = useState(task?.category ?? '')
+  const [categories, setCategories] = useState<string[]>([])
   const [priority, setPriority] = useState<Priority>(task?.priority ?? 'MEDIUM')
   const [dueAt, setDueAt] = useState(toLocalInput(task?.dueAt ?? null))
   const [reminders, setReminders] = useState<ReminderRow[]>(() => rowsOf(task))
@@ -59,6 +62,19 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
   const [error, setError] = useState<string | null>(null)
 
   const expanded = !compact || title.length > 0
+  const categoryList = useId()
+
+  // The user's categories, offered as suggestions; any new name is fine too
+  useEffect(() => {
+    if (!expanded) return
+    let cancelled = false
+    listCategories()
+      .then((list) => !cancelled && setCategories(list))
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [expanded])
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -69,6 +85,7 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
       await onSubmit({
         title: title.trim(),
         notes: notes.trim() || null,
+        category: category.trim() || null,
         priority,
         dueAt: fromLocalInput(dueAt),
         reminders: reminderTimes(reminders),
@@ -76,6 +93,7 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
       if (!task) {
         setTitle('')
         setNotes('')
+        setCategory('')
         setPriority('MEDIUM')
         setDueAt('')
         setReminders([])
@@ -129,6 +147,22 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
               </select>
             </label>
           </div>
+          <label className={styles.field}>
+            <span>Category</span>
+            <input
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              placeholder="Household, Office, anything"
+              maxLength={MAX_CATEGORY}
+              list={categoryList}
+              autoComplete="off"
+            />
+            <datalist id={categoryList}>
+              {categories.map((c) => (
+                <option key={c} value={c} />
+              ))}
+            </datalist>
+          </label>
           <div className={styles.reminders}>
             <span className={styles.label}>Reminders</span>
             {reminders.map((r, i) => (

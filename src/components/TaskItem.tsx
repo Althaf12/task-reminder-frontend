@@ -1,4 +1,4 @@
-import { Bell, Calendar, Pencil, RotateCcw, Trash2 } from 'lucide-react'
+import { Bell, Calendar, Pencil, RotateCcw, Tag, Trash2 } from 'lucide-react'
 import { nextReminder, type Task } from '../tasks/types'
 import { formatWhen, isOverdue } from '../tasks/time'
 import styles from './TaskItem.module.css'
@@ -10,9 +10,11 @@ interface Props {
   onDelete: (task: Task) => void
   /** Just ticked: the check draws before the task leaves the list */
   completing?: boolean
+  /** Show the category, when the list is not already stacked by it */
+  showCategory?: boolean
 }
 
-export default function TaskItem({ task, onToggle, onEdit, onDelete, completing = false }: Props) {
+export default function TaskItem({ task, onToggle, onEdit, onDelete, completing = false, showCategory = true }: Props) {
   const done = task.status === 'DONE'
   const checked = done || completing
   const overdue = !done && isOverdue(task.dueAt)
@@ -40,6 +42,12 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete, completing 
         </div>
         {task.notes && <p className={styles.notes}>{task.notes}</p>}
         <div className={styles.meta}>
+          {showCategory && task.category && (
+            <span>
+              <Tag size={14} strokeWidth={1.5} />
+              {task.category}
+            </span>
+          )}
           {done && task.completedAt && <span>Done {formatWhen(task.completedAt)}</span>}
           {!done && task.dueAt && (
             <span className={overdue ? styles.overdue : undefined}>

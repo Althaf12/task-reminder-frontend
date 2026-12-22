@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTasks } from '../context/TasksContext'
 import { completeTask, deleteTask, listTasks, reopenTask, updateTask } from '../tasks/taskService'
-import { groupOpenTasks } from '../tasks/groups'
+import { groupByCategory, groupOpenTasks, usesCategories } from '../tasks/groups'
 import type { Task, TaskStatus } from '../tasks/types'
 import TaskForm from './TaskForm'
 import TaskItem from './TaskItem'
@@ -23,7 +23,7 @@ function prefersReducedMotion(): boolean {
 
 /**
  * One list of the user's tasks, with edit, complete, reopen and delete.
- * Open tasks are grouped down a timeline by when they are due.
+ * Open tasks are grouped down a timeline by when they are due, or stacked by category once any task has one.
  */
 export default function TaskList({ status, empty, onLoaded }: Props) {
   const { version, changed } = useTasks()
@@ -94,10 +94,13 @@ export default function TaskList({ status, empty, onLoaded }: Props) {
     void run(() => deleteTask(t.id))
   }
 
+  const byCategory = !!tasks && status === 'OPEN' && usesCategories(tasks)
+
   const item = (t: Task) => (
     <TaskItem
       key={t.id}
       task={t}
+      showCategory={!byCategory}
       completing={leaving.has(t.id)}
       onToggle={toggle}
       onEdit={setEditing}
@@ -111,7 +114,21 @@ export default function TaskList({ status, empty, onLoaded }: Props) {
       {tasks === null && !error && <p className={styles.muted}>Loading…</p>}
       {tasks && tasks.length === 0 && <p className={styles.empty}>{empty}</p>}
 
-      {tasks && tasks.length > 0 && status === 'OPEN' && (
+      {tasks && tasks.length > 0 && byCategory && (
+        <div className={styles.timeline}>
+          {groupByCategory(tasks).map((g) => (
+            <section key={g.category ?? ''} className={styles.group} aria-label={g.label}>
+              <h2 className={styles.groupHead}>
+                <span className={styles.groupLabel}>{g.label}</span>
+                <span className={styles.count}>{g.tasks.length}</span>
+              </h2>
+              <ul className={styles.list}>{g.tasks.map(item)}</ul>
+            </section>
+          ))}
+        </div>
+      )}
+
+      {tasks && tasks.length > 0 && status === 'OPEN' && !byCategory && (
         <div className={styles.timeline}>
           {groupOpenTasks(tasks).map((g) => (
             <section key={g.key} className={`${styles.group} ${styles[g.key] ?? ''}`} aria-label={g.label}>

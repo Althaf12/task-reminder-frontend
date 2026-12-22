@@ -48,6 +48,39 @@ export function groupOpenTasks(tasks: Task[], now: Date = new Date()): TaskGroup
   })
 }
 
+export interface CategoryGroup {
+  /** null for tasks without a category */
+  category: string | null
+  label: string
+  tasks: Task[]
+}
+
+/** Earliest due first, undated last in their given order. */
+function byDueDate(a: Task, b: Task): number {
+  if (!a.dueAt || !b.dueAt) return (a.dueAt ? 0 : 1) - (b.dueAt ? 0 : 1)
+  return new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime()
+}
+
+/**
+ * Open tasks stacked by category, A to Z, with tasks that have none last under "No category".
+ * Within each category, tasks are earliest due first.
+ */
+export function groupByCategory(tasks: Task[]): CategoryGroup[] {
+  const groups = new Map<string, Task[]>()
+  const none: Task[] = []
+  for (const t of tasks) {
+    if (!t.category) none.push(t)
+    else groups.set(t.category, [...(groups.get(t.category) ?? []), t])
+  }
+  const named = [...groups.entries()]
+    .sort(([a], [b]) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
+    .map(([category, list]) => ({ category, label: category, tasks: [...list].sort(byDueDate) }))
+  return none.length ? [...named, { category: null, label: 'No category', tasks: [...none].sort(byDueDate) }] : named
+}
+
+/** Whether any task has a category, which switches the list to stacking by category. */
+export const usesCategories = (tasks: Task[]) => tasks.some((t) => t.category)
+
 /**
  * Today's progress: tasks finished today, out of those plus open tasks due by the end of today
  * (overdue ones included, since they are still today's work).
