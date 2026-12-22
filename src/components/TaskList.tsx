@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTasks } from '../context/TasksContext'
 import { completeTask, deleteTask, listTasks, reopenTask, updateTask } from '../tasks/taskService'
 import { groupByCategory, groupOpenTasks, usesCategories } from '../tasks/groups'
-import type { Task, TaskStatus } from '../tasks/types'
+import { waitingOn, type Task, type TaskStatus } from '../tasks/types'
 import TaskForm from './TaskForm'
 import TaskItem from './TaskItem'
 import styles from './TaskList.module.css'
@@ -73,6 +73,8 @@ export default function TaskList({ status, empty, onLoaded }: Props) {
 
   const toggle = (t: Task) => {
     if (leaving.has(t.id)) return
+    const waiting = t.status === 'OPEN' ? waitingOn(t) : []
+    if (waiting.length && !confirm(`"${t.title}" is waiting on ${waiting.map((d) => `"${d.title}"`).join(', ')}, which ${waiting.length > 1 ? 'are' : 'is'} not done yet. Mark it done anyway?`)) return
     const action = () => (t.status === 'DONE' ? reopenTask(t.id) : completeTask(t.id))
     // Reopening, or no motion wanted: move it out of this list straight away
     if (t.status === 'DONE' || prefersReducedMotion()) {

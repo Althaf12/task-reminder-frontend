@@ -1,5 +1,5 @@
-import { Bell, Calendar, Pencil, RotateCcw, Tag, Trash2 } from 'lucide-react'
-import { nextReminder, type Task } from '../tasks/types'
+import { Bell, Calendar, Link2, Pencil, RotateCcw, Tag, Trash2 } from 'lucide-react'
+import { nextReminder, waitingOn, type Task } from '../tasks/types'
 import { formatWhen, isOverdue } from '../tasks/time'
 import styles from './TaskItem.module.css'
 
@@ -19,6 +19,7 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete, completing 
   const checked = done || completing
   const overdue = !done && isOverdue(task.dueAt)
   const upcoming = done ? undefined : nextReminder(task)
+  const waiting = done ? [] : waitingOn(task)
   // Reminders are sorted, so the ones after the next one are later
   const later = upcoming ? task.reminders.slice(task.reminders.indexOf(upcoming) + 1).filter((r) => !r.dismissedAt).length : 0
 
@@ -42,6 +43,12 @@ export default function TaskItem({ task, onToggle, onEdit, onDelete, completing 
         </div>
         {task.notes && <p className={styles.notes}>{task.notes}</p>}
         <div className={styles.meta}>
+          {waiting.length > 0 && (
+            <span className={styles.waiting} title="Not done yet">
+              <Link2 size={14} strokeWidth={1.5} />
+              Waiting on {waiting.map((d) => d.title).join(', ')}
+            </span>
+          )}
           {showCategory && task.category && (
             <span>
               <Tag size={14} strokeWidth={1.5} />

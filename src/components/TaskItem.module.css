@@ -174,3 +174,8 @@
   background: var(--hover);
   color: var(--text-primary);
 }
+
+/* A task that waits on another one not done yet */
+.waiting {
+  color: var(--warning);
+}

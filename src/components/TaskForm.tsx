@@ -1,7 +1,7 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
-import { Bell, Plus, X } from 'lucide-react'
-import { listCategories } from '../tasks/taskService'
-import { MAX_CATEGORY, MAX_REMINDERS, type Priority, type Task, type TaskInput } from '../tasks/types'
+import { Bell, Link2, Plus, X } from 'lucide-react'
+import { listCategories, listTasks } from '../tasks/taskService'
+import { MAX_CATEGORY, MAX_REMINDERS, type Dependency, type Priority, type Task, type TaskInput } from '../tasks/types'
 import { fromLocalInput, toLocalInput } from '../tasks/time'
 import styles from './TaskForm.module.css'
 
@@ -55,6 +55,8 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
   const [notes, setNotes] = useState(task?.notes ?? '')
   const [category, setCategory] = useState(task?.category ?? '')
   const [categories, setCategories] = useState<string[]>([])
+  const [dependsOn, setDependsOn] = useState<Dependency[]>(task?.dependsOn ?? [])
+  const [openTasks, setOpenTasks] = useState<Dependency[]>([])
   const [priority, setPriority] = useState<Priority>(task?.priority ?? 'MEDIUM')
   const [dueAt, setDueAt] = useState(toLocalInput(task?.dueAt ?? null))
   const [reminders, setReminders] = useState<ReminderRow[]>(() => rowsOf(task))
@@ -71,6 +73,10 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
     listCategories()
       .then((list) => !cancelled && setCategories(list))
       .catch(() => {})
+    // Open tasks it could wait on
+    listTasks('OPEN')
+      .then((list) => !cancelled && setOpenTasks(list.map(({ id, title, status }) => ({ id, title, status }))))
+      .catch(() => {})
     return () => {
       cancelled = true
     }
@@ -86,6 +92,7 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
         title: title.trim(),
         notes: notes.trim() || null,
         category: category.trim() || null,
+        dependsOn: dependsOn.map((d) => d.id),
         priority,
         dueAt: fromLocalInput(dueAt),
         reminders: reminderTimes(reminders),
@@ -94,6 +101,7 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
         setTitle('')
         setNotes('')
         setCategory('')
+        setDependsOn([])
         setPriority('MEDIUM')
         setDueAt('')
         setReminders([])
@@ -163,6 +171,47 @@ export default function TaskForm({ task, submitLabel, onSubmit, onCancel, compac
               ))}
             </datalist>
           </label>
+          <div className={styles.reminders}>
+            <span className={styles.label}>Waiting on</span>
+            {dependsOn.map((d) => (
+              <div key={d.id} className={styles.reminder}>
+                <Link2 size={16} strokeWidth={1.5} aria-hidden="true" />
+                <span className={`${styles.waitTitle} ${d.status === 'DONE' ? styles.waitDone : ''}`}>{d.title}</span>
+                <button
+                  type="button"
+                  className={styles.remove}
+                  onClick={() => setDependsOn((list) => list.filter((x) => x.id !== d.id))}
+                  aria-label={`Stop waiting on ${d.title}`}
+                  title="Remove"
+                >
+                  <X size={16} strokeWidth={1.5} />
+                </button>
+              </div>
+            ))}
+            {(() => {
+              const choices = openTasks.filter((t) => t.id !== task?.id && !dependsOn.some((d) => d.id === t.id))
+              return choices.length > 0 ? (
+                <select
+                  className={styles.waitPick}
+                  value=""
+                  aria-label="Add a task it waits on"
+                  onChange={(e) => {
+                    const picked = choices.find((t) => t.id === e.target.value)
+                    if (picked) setDependsOn((list) => [...list, picked])
+                  }}
+                >
+                  <option value="">{dependsOn.length ? 'Add another task' : 'Pick a task this one waits on'}</option>
+                  {choices.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.title}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                !dependsOn.length && <span className={styles.hint}>No other open tasks to wait on</span>
+              )
+            })()}
+          </div>
           <div className={styles.reminders}>
             <span className={styles.label}>Reminders</span>
             {reminders.map((r, i) => (

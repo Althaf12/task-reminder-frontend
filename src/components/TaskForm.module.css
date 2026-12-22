@@ -96,6 +96,42 @@
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
 
+.waitTitle {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 1.0769rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.waitDone {
+  color: var(--text-tertiary);
+  text-decoration: line-through;
+}
+
+.waitPick {
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 1.0769rem;
+  color-scheme: light dark;
+}
+
+.waitPick:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.hint {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
 .remove,
 .add {
   display: inline-flex;

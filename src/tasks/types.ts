@@ -8,6 +8,13 @@ export interface Reminder {
   dismissedAt: string | null
 }
 
+/** A task another one waits on. */
+export interface Dependency {
+  id: string
+  title: string
+  status: TaskStatus
+}
+
 /** A task as the backend returns it. Times are ISO-8601 UTC instants. */
 export interface Task {
   id: string
@@ -20,6 +27,8 @@ export interface Task {
   dueAt: string | null
   /** Earliest first */
   reminders: Reminder[]
+  /** Tasks this one waits on */
+  dependsOn: Dependency[]
   completedAt: string | null
   createdAt: string
   updatedAt: string
@@ -34,6 +43,8 @@ export interface TaskInput {
   dueAt?: string | null
   /** The full list of reminder times. Times left out are removed. */
   reminders?: string[]
+  /** Ids of the tasks this one waits on, the full list */
+  dependsOn?: string[]
 }
 
 /** A reminder whose time has come, with its task. */
@@ -64,6 +75,9 @@ export const FONT_SIZE_OPTIONS: { code: FontSize; label: string }[] = [
 
 export const MAX_REMINDERS = 10
 export const MAX_CATEGORY = 50
+
+/** The tasks this one still waits on: those not done yet. */
+export const waitingOn = (task: Task) => task.dependsOn.filter((d) => d.status === 'OPEN')
 
 /** The next reminder still to come, if any. */
 export function nextReminder(task: Task, now = Date.now()): Reminder | undefined {
