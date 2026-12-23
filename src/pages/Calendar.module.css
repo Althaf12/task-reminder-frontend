@@ -12,6 +12,7 @@
 
 .tools {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -333,5 +334,17 @@
   .agendaDay {
     grid-template-columns: 1fr;
     gap: 4px;
+  }
+}
+
+/* The smallest phones: view, arrows and Today stay on one line */
+@media (max-width: 359px) {
+  .tools {
+    gap: 6px;
+  }
+
+  .switch button,
+  .todayBtn {
+    padding: 0 10px;
   }
 }
