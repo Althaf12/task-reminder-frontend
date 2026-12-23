@@ -11,6 +11,8 @@ export interface QuickChip {
 export interface ParsedQuickAdd {
   /** What is left once the recognised parts are taken out */
   title: string
+  /** The same, but empty when every word was recognised (the title is then the whole line) */
+  rest: string
   dueAt: Date | null
   category: string | null
   priority: Priority | null
@@ -176,7 +178,7 @@ export function parseQuickAdd(input: string, now: Date = new Date()): ParsedQuic
   if (repeat) chips.push({ kind: 'repeat', label: describeRepeat(repeat) })
   if (category) chips.push({ kind: 'category', label: category })
   if (priority) chips.push({ kind: 'priority', label: PRIORITY_LABEL[priority] })
-  return { title: title || input.trim(), dueAt, category, priority, repeat, chips }
+  return { title: title || input.trim(), rest: title, dueAt, category, priority, repeat, chips }
 }
 
 /** A day and month, this year, or next year once this year's has passed; null when there is no such date. */

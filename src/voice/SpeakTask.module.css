@@ -1,0 +1,203 @@
+.body {
+  --voice-accent: var(--accent);
+  --voice-on-accent: var(--on-accent);
+  --voice-live: #d8433b;
+  --voice-text: var(--text-primary);
+  --voice-text-2: var(--text-secondary);
+  --voice-text-3: var(--text-tertiary);
+  --voice-line: var(--border-strong);
+  --voice-field: var(--field);
+  --voice-problem: var(--danger-muted);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.said {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  background: var(--raised);
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  gap: 4px;
+}
+
+.title,
+.fields input,
+.fields select,
+.notes textarea {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 1.0769rem;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.title[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.title:focus,
+.fields input:focus,
+.fields select:focus,
+.notes textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.8fr);
+  gap: 10px;
+}
+
+.fields label,
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.notes textarea {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.extra {
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.remove,
+.more {
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.remove {
+  display: inline-grid;
+  place-items: center;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.remove:hover {
+  background: var(--hover);
+  color: var(--text-primary);
+}
+
+.more {
+  justify-self: start;
+  min-height: 28px;
+  padding: 0;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.more:disabled {
+  opacity: 0.5;
+}
+
+.error {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--danger-muted);
+  color: var(--danger);
+  font-size: 1rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.actions button {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 20px;
+  font: inherit;
+  font-size: 1.0769rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.primary {
+  border: 0;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.secondary {
+  border: 1px solid var(--border-strong);
+  background: none;
+  color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fields label:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* 16px, so iPhones do not zoom in */
+  .title,
+  .fields input,
+  .fields select,
+  .notes textarea {
+    font-size: 16px;
+  }
+
+  .title,
+  .fields input,
+  .fields select {
+    height: 44px;
+  }
+
+  .actions button {
+    flex: 1;
+    height: 44px;
+    border-radius: 22px;
+  }
+}

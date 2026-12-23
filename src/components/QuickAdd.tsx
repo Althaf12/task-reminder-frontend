@@ -1,8 +1,9 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { Calendar, Flag, Plus, Repeat as RepeatIcon, SlidersHorizontal, Tag } from 'lucide-react'
+import { Calendar, Flag, Mic, Plus, Repeat as RepeatIcon, SlidersHorizontal, Tag } from 'lucide-react'
 import { useTasks } from '../context/TasksContext'
 import { parseQuickAdd, type QuickChip } from '../tasks/quickAdd'
 import { createTask } from '../tasks/taskService'
+import SpeakTask from '../voice/SpeakTask'
 import Dialog from './Dialog'
 import TaskForm, { type TaskDraft } from './TaskForm'
 import styles from './QuickAdd.module.css'
@@ -21,7 +22,8 @@ interface Props {
 
 /**
  * One line to add a task, read as it is typed: "Pay rent every 1st 9am #home !high" sets the date, the repeat,
- * the category and the priority, shown as chips under the line. Enter adds it; More opens the full form.
+ * the category and the priority, shown as chips under the line. Enter adds it; the microphone takes a spoken task;
+ * More opens the full form.
  */
 export default function QuickAdd({ listId = null }: Props) {
   const { changed } = useTasks()
@@ -29,6 +31,7 @@ export default function QuickAdd({ listId = null }: Props) {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [draft, setDraft] = useState<TaskDraft | null>(null)
+  const [speaking, setSpeaking] = useState(false)
   const parsed = useMemo(() => (text.trim() ? parseQuickAdd(text) : null), [text])
 
   const submit = async (e: FormEvent) => {
@@ -80,6 +83,9 @@ export default function QuickAdd({ listId = null }: Props) {
           aria-label="Add a task"
           aria-describedby="quick-add-help"
         />
+        <button type="button" className={`${styles.more} ${styles.speak}`} onClick={() => setSpeaking(true)} title="Speak a task" aria-label="Speak a task">
+          <Mic size={18} strokeWidth={1.75} />
+        </button>
         <button type="button" className={styles.more} onClick={openDetails} title="More options" aria-label="More options">
           <SlidersHorizontal size={18} strokeWidth={1.5} />
         </button>
@@ -110,6 +116,7 @@ export default function QuickAdd({ listId = null }: Props) {
         </p>
       )}
       {error && <p className={styles.error}>{error}</p>}
+      {speaking && <SpeakTask listId={listId} onAdded={changed} onClose={() => setSpeaking(false)} />}
       {draft && (
         <Dialog title="New task" onClose={() => setDraft(null)}>
           <TaskForm

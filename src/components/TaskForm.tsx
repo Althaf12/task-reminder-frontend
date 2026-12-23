@@ -16,9 +16,11 @@ import { fromLocalInput, toLocalInput } from '../tasks/time'
 import { RepeatDetails, RepeatSelect } from './RepeatField'
 import styles from './TaskForm.module.css'
 
-/** Values to start a new task with, from the quick-add bar. */
+/** Values to start a new task with, from the quick-add bar or a spoken task. */
 export interface TaskDraft {
   title?: string
+  notes?: string | null
+  reminders?: string[]
   dueAt?: string | null
   category?: string | null
   priority?: Priority | null
@@ -51,8 +53,9 @@ interface StepRow {
 
 let nextKey = 1
 
-function rowsOf(task?: Task): ReminderRow[] {
-  return (task?.reminders ?? []).map((r) => ({ key: nextKey++, saved: r.remindAt, local: toLocalInput(r.remindAt) }))
+function rowsOf(task?: Task, draft?: TaskDraft): ReminderRow[] {
+  const times = task?.reminders.map((r) => r.remindAt) ?? draft?.reminders ?? []
+  return times.map((time) => ({ key: nextKey++, saved: time, local: toLocalInput(time) }))
 }
 
 /** An unchanged row sends back its exact saved time, so a dismissed reminder stays dismissed. */
@@ -81,7 +84,7 @@ const PRIORITIES: { value: Priority; label: string }[] = [
 export default function TaskForm({ task, draft, defaultListId = null, submitLabel, onSubmit, onCancel }: Props) {
   const { lists, me } = useLists()
   const [title, setTitle] = useState(task?.title ?? draft?.title ?? '')
-  const [notes, setNotes] = useState(task?.notes ?? '')
+  const [notes, setNotes] = useState(task?.notes ?? draft?.notes ?? '')
   const [category, setCategory] = useState(task?.category ?? draft?.category ?? '')
   const [categories, setCategories] = useState<string[]>([])
   const [listId, setListId] = useState<string | null>(task ? task.listId : defaultListId)
@@ -96,7 +99,7 @@ export default function TaskForm({ task, draft, defaultListId = null, submitLabe
     (task?.checklist ?? []).map((i) => ({ key: nextKey++, id: i.id, title: i.title, done: i.done })),
   )
   const [newStep, setNewStep] = useState('')
-  const [reminders, setReminders] = useState<ReminderRow[]>(() => rowsOf(task))
+  const [reminders, setReminders] = useState<ReminderRow[]>(() => rowsOf(task, draft))
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
