@@ -32,7 +32,7 @@
   gap: 6px;
   padding: 0 18px;
   border: 0;
-  border-radius: 22px;
+  border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
@@ -108,10 +108,12 @@
   display: grid;
   gap: 12px;
   padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  background: var(--pane);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--pane-light);
   color: var(--text-primary);
   text-decoration: none;
   transition: border-color 150ms var(--ease);

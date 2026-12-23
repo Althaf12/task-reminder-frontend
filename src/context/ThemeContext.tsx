@@ -9,15 +9,15 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
 
-// A new key, so the light planner look is what everyone sees first
-const STORAGE_KEY = 'tr-theme'
+// A new key, so the dark glass look is what everyone sees first
+const STORAGE_KEY = 'tr-look'
 
 function getInitialTheme(): Theme {
   try {
     const stored = localStorage.getItem(STORAGE_KEY)
     if (stored === 'light' || stored === 'dark') return stored
   } catch { /* ignore */ }
-  return 'light'
+  return 'dark'
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

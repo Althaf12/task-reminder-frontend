@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import styles from './Dialog.module.css'
 
 interface Props {
@@ -15,12 +16,14 @@ export default function Dialog({ title, onClose, children }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  return (
+  // Outside the page's glass panes: a blurred parent would trap a fixed overlay inside itself
+  return createPortal(
     <div className={styles.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={styles.dialog} role="dialog" aria-modal="true" aria-label={title}>
         <h2 className={styles.title}>{title}</h2>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

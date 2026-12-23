@@ -10,7 +10,7 @@
   width: 100%;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  background: var(--bg);
+  background: var(--field);
   color: var(--text-primary);
   font: inherit;
   transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
@@ -56,7 +56,6 @@
   height: 40px;
   padding: 0 10px;
   font-size: 1.0769rem;
-  color-scheme: light dark;
 }
 
 .reminders {
@@ -82,11 +81,10 @@
   padding: 0 10px;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  background: var(--bg);
+  background: var(--field);
   color: var(--text-primary);
   font: inherit;
   font-size: 1.0769rem;
-  color-scheme: light dark;
   transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
 }
 
@@ -114,11 +112,10 @@
   padding: 0 10px;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  background: var(--bg);
+  background: var(--field);
   color: var(--text-secondary);
   font: inherit;
   font-size: 1.0769rem;
-  color-scheme: light dark;
 }
 
 .waitPick:focus {
@@ -250,10 +247,9 @@
   padding: 0 8px;
   border: 1px solid var(--border-strong);
   border-radius: 10px;
-  background: var(--bg);
+  background: var(--field);
   color: var(--text-primary);
   font: inherit;
-  color-scheme: light dark;
 }
 
 .repeatRow input {
@@ -270,7 +266,7 @@
   height: 36px;
   border: 1px solid var(--border-strong);
   border-radius: 50%;
-  background: var(--bg);
+  background: var(--field);
   color: var(--text-secondary);
   font: inherit;
   font-weight: 500;
@@ -307,7 +303,7 @@
   padding: 0 10px;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: var(--bg);
+  background: var(--field);
   color: var(--text-primary);
   font: inherit;
   font-size: 1.0769rem;

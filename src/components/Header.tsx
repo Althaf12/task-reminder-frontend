@@ -50,7 +50,7 @@ export default function Header({ isPhone = false, showBrand = false }: HeaderPro
   }
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${showBrand ? styles.capsule : ''}`}>
       <div className={styles.left}>
         {showBrand && (
           <Link to="/" className={styles.brand} aria-label="Task Reminder">

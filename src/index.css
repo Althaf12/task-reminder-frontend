@@ -1,6 +1,6 @@
 /*
- * Task Reminder. Direction: a day planner. Bright and airy by default, teal for actions,
- * sunny yellow only for what is due today.
+ * Task Reminder. Direction: a day planner. Frosted glass over a plain, softly tinted page,
+ * teal for actions, sunny yellow only for what is due today.
  */
 
 *, *::before, *::after {
@@ -9,16 +9,65 @@
   padding: 0;
 }
 
-/* Planner, light (default) */
+/* Planner, dark: glass over plain night blue (default) */
 :root,
+[data-theme='dark'] {
+  --bg:              #060e16;
+  --surface:         rgba(9, 20, 30, 0.7);
+  --card:            rgba(9, 20, 30, 0.7);
+  --raised:          rgba(226, 232, 255, 0.1);
+  --border:          rgba(226, 232, 255, 0.1);
+  --border-strong:   rgba(226, 232, 255, 0.2);
+  --hover:           rgba(226, 232, 255, 0.07);
+
+  --text-primary:    #eef1fa;
+  --text-secondary:  #bcc4d9;
+  --text-tertiary:   #98a2bf;
+
+  --accent:          #3cc7b1;
+  --accent-hover:    #6fd8c7;
+  --on-accent:       #0d1f1c;
+  --accent-muted:    rgba(60, 199, 177, 0.12);
+  --accent-glow:     rgba(60, 199, 177, 0.22);
+
+  --sun:             #ffd23f;
+  --sun-muted:       rgba(255, 210, 63, 0.14);
+  --sun-ink:         #ffd23f;
+
+  --chart:           #33b5a0;
+
+  --gradient-primary: var(--accent);
+  --gradient-surface: var(--surface);
+  --shadow-card:     0 24px 48px -24px rgba(2, 4, 12, 0.75);
+  --shadow-glow:     none;
+  --shadow-menu:     inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 60px rgba(2, 4, 12, 0.6);
+
+  --danger:          #f0605a;
+  --danger-muted:    rgba(240, 96, 90, 0.12);
+  --success:         #4cc38a;
+  --success-muted:   rgba(76, 195, 138, 0.12);
+  --warning:         #e0ad4a;
+  --warning-muted:   rgba(224, 173, 74, 0.12);
+  --field:           rgba(4, 7, 18, 0.5);
+  --menu:            #0f1f2b;
+  --sheen:           rgba(255, 255, 255, 0.13);
+  --sheen-end:       rgba(255, 255, 255, 0.02);
+  --glint:           rgba(255, 255, 255, 0.22);
+  --glint-side:      rgba(255, 255, 255, 0.06);
+  --wash: radial-gradient(90% 70% at 0% 0%, rgba(61, 200, 184, 0.13), transparent 70%), radial-gradient(80% 70% at 100% 100%, rgba(92, 124, 230, 0.1), transparent 70%);
+
+  color-scheme: dark;
+}
+
+/* Planner, light: the same glass in daylight */
 [data-theme='light'] {
-  --bg:              #f3f7f8;
-  --surface:         #ffffff;
-  --card:            #ffffff;
-  --raised:          #e8f0f1;
+  --bg:              #eef6f6;
+  --surface:         rgba(255, 255, 255, 0.6);
+  --card:            rgba(255, 255, 255, 0.6);
+  --raised:          rgba(17, 32, 29, 0.07);
   --border:          rgba(17, 32, 29, 0.09);
-  --border-strong:   rgba(17, 32, 29, 0.16);
-  --hover:           rgba(17, 32, 29, 0.04);
+  --border-strong:   rgba(17, 32, 29, 0.15);
+  --hover:           rgba(17, 32, 29, 0.05);
 
   --text-primary:    #11201d;
   --text-secondary:  #4a5a57;
@@ -40,9 +89,9 @@
 
   --gradient-primary: var(--accent);
   --gradient-surface: var(--surface);
-  --shadow-card:     0 1px 2px rgba(17, 32, 29, 0.05), 0 4px 12px rgba(17, 32, 29, 0.04);
+  --shadow-card:     0 20px 40px -24px rgba(17, 32, 29, 0.35);
   --shadow-glow:     none;
-  --shadow-menu:     0 12px 32px rgba(17, 32, 29, 0.12);
+  --shadow-menu:     0 24px 60px rgba(17, 32, 29, 0.22);
 
   --danger:          #c9372c;
   --danger-muted:    rgba(201, 55, 44, 0.08);
@@ -50,62 +99,34 @@
   --success-muted:   rgba(21, 128, 61, 0.08);
   --warning:         #a35c00;
   --warning-muted:   rgba(163, 92, 0, 0.08);
+  --field:           rgba(255, 255, 255, 0.7);
+  --menu:            #fbfdfd;
+  --sheen:           rgba(255, 255, 255, 0.75);
+  --sheen-end:       rgba(255, 255, 255, 0.2);
+  --glint:           rgba(255, 255, 255, 0.95);
+  --glint-side:      rgba(255, 255, 255, 0.5);
+  --wash: radial-gradient(90% 70% at 0% 0%, rgba(15, 140, 128, 0.13), transparent 70%), radial-gradient(80% 70% at 100% 100%, rgba(80, 110, 220, 0.09), transparent 70%);
 
   color-scheme: light;
 }
 
-/* Planner, dark: neutral graphite, so only the teal and the sun carry colour */
-[data-theme='dark'] {
-  --bg:              #131417;
-  --surface:         #1b1c20;
-  --card:            #1b1c20;
-  --raised:          #25262b;
-  --border:          rgba(236, 237, 241, 0.08);
-  --border-strong:   rgba(236, 237, 241, 0.15);
-  --hover:           rgba(236, 237, 241, 0.05);
-
-  --text-primary:    #ecedf1;
-  --text-secondary:  #aeb0b8;
-  --text-tertiary:   #8a8d96;
-
-  --accent:          #3cc7b1;
-  --accent-hover:    #6fd8c7;
-  --on-accent:       #0d1f1c;
-  --accent-muted:    rgba(60, 199, 177, 0.12);
-  --accent-glow:     rgba(60, 199, 177, 0.22);
-
-  --sun:             #ffd23f;
-  --sun-muted:       rgba(255, 210, 63, 0.14);
-  --sun-ink:         #ffd23f;
-
-  --chart:           #33b5a0;
-
-  --gradient-primary: var(--accent);
-  --gradient-surface: var(--surface);
-  --shadow-card:     none;
-  --shadow-glow:     none;
-  --shadow-menu:     0 12px 32px rgba(0, 0, 0, 0.45);
-
-  --danger:          #f0605a;
-  --danger-muted:    rgba(240, 96, 90, 0.12);
-  --success:         #4cc38a;
-  --success-muted:   rgba(76, 195, 138, 0.12);
-  --warning:         #e0ad4a;
-  --warning-muted:   rgba(224, 173, 74, 0.12);
-
-  color-scheme: dark;
-}
-
 :root {
-  /* Sora, as in Expense Tracker; figures use its tabular numerals instead of a mono face */
-  --font: 'Sora Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Same faces as the Eternivity site; figures use tabular numerals instead of a mono face */
+  --font: 'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Red Hat Display Variable', var(--font);
+  --mono: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-height: 56px;
   --bottom-nav-height: 64px;
+
+  /* Glass: a pane is a soft sheen over a see-through tint, blurred, with a lit top edge */
+  --blur: blur(26px) saturate(1.5);
+  --pane: linear-gradient(155deg, var(--sheen), var(--sheen-end) 42%), var(--surface);
+  --pane-light: inset 0 1px 0 var(--glint), inset 1px 0 0 var(--glint-side), var(--shadow-card);
 }
 
 html {
+  background: var(--bg);
   font-family: var(--font);
   /* 1rem is 13px; the text size setting moves it to 14px (M) or 15px (L), as in Expense Tracker */
   font-size: 81.25%;
@@ -120,14 +141,28 @@ html {
 body {
   font-size: 1.0769rem;
   font-variant-numeric: tabular-nums;
-  background: var(--bg);
   color: var(--text-primary);
   min-width: 320px;
   min-height: 100vh;
 }
 
+/* A plain, still wash of colour behind the glass: enough for the panes to show, nothing to look at */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--wash);
+  pointer-events: none;
+}
+
 #root {
   width: 100%;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
 }
 
 a {
@@ -168,7 +203,7 @@ kbd {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg);
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -179,6 +214,14 @@ kbd {
 ::selection {
   background: var(--accent-glow);
   color: var(--text-primary);
+}
+
+/* Without background blur the panes need to be solid to stay readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root,
+  [data-theme] {
+    --surface: var(--menu);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
