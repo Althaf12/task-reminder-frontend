@@ -54,7 +54,7 @@ export default function Header({ isPhone = false, showBrand = false }: HeaderPro
       <div className={styles.left}>
         {showBrand && (
           <Link to="/" className={styles.brand} aria-label="Task Reminder">
-            <BrandMark size={isPhone ? 28 : 24} />
+            <BrandMark />
             {(isGuest || !isPhone) && <span>Task Reminder</span>}
           </Link>
         )}
