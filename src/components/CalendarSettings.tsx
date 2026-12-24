@@ -61,6 +61,12 @@ export default function CalendarSettings() {
   }
 
   const google = state?.google
+  const broken = google?.status === 'BROKEN'
+  const connect = () =>
+    act(async () => {
+      const { url } = await googleConnectUrl()
+      window.location.href = url
+    }, 'Could not reach Google')
   const copy = async () => {
     if (!feedUrl) return
     try {
@@ -90,12 +96,12 @@ export default function CalendarSettings() {
                   {google.email ? `Connected as ${google.email}. ` : 'Connected. '}
                   Open tasks with a time appear in a calendar called Task Reminder, with your reminders as alerts
                 </span>
-                {google.status === 'BROKEN' ? (
-                  <span className={p.error}>Google stopped accepting updates. Disconnect, then connect again</span>
+                {broken ? (
+                  <span className={p.error}>Updates have stopped. Connect again with the same Google account to continue</span>
                 ) : (
                   <span className={c.meta}>{google.lastSyncAt ? `Last updated ${formatWhen(google.lastSyncAt)}` : 'Waiting for the first update'}</span>
                 )}
-                {google.lastError && google.status !== 'BROKEN' && <span className={p.error}>{google.lastError}</span>}
+                {google.lastError && !broken && <span className={p.error}>{google.lastError}</span>}
               </>
             ) : (
               <span>Put your open tasks into your Google Calendar, kept up to date as you change them. Task Reminder only touches the calendar it creates</span>
@@ -104,24 +110,33 @@ export default function CalendarSettings() {
               <div className={c.actions}>
                 {google.connected ? (
                   <>
-                    <button
-                      className={c.btn}
-                      disabled={busy}
-                      onClick={() =>
-                        act(async () => {
-                          const status = await syncGoogle()
-                          setState((s) => (s ? { ...s, google: status } : s))
-                          setMessage('Google Calendar is up to date')
-                        }, 'Could not update Google Calendar')
-                      }
-                    >
-                      Update now
-                    </button>
+                    {broken ? (
+                      <button className={`${c.btn} ${c.primary}`} disabled={busy} onClick={connect}>
+                        Connect again
+                      </button>
+                    ) : (
+                      <button
+                        className={c.btn}
+                        disabled={busy}
+                        onClick={() =>
+                          act(async () => {
+                            const status = await syncGoogle()
+                            setState((s) => (s ? { ...s, google: status } : s))
+                            if (status.status !== 'BROKEN') setMessage('Google Calendar is up to date')
+                          }, 'Could not update Google Calendar')
+                        }
+                      >
+                        Update now
+                      </button>
+                    )}
                     <button
                       className={c.btn}
                       disabled={busy}
                       onClick={() => {
-                        if (!window.confirm('Disconnect Google Calendar? The Task Reminder calendar is removed from your Google account')) return
+                        const warning = broken
+                          ? 'Disconnect Google Calendar? The Task Reminder calendar may stay in your Google account, where you can delete it'
+                          : 'Disconnect Google Calendar? The Task Reminder calendar is removed from your Google account'
+                        if (!window.confirm(warning)) return
                         void act(async () => {
                           await disconnectGoogle()
                           await load()
@@ -136,12 +151,7 @@ export default function CalendarSettings() {
                   <button
                     className={`${c.btn} ${c.primary}`}
                     disabled={busy}
-                    onClick={() =>
-                      act(async () => {
-                        const { url } = await googleConnectUrl()
-                        window.location.href = url
-                      }, 'Could not reach Google')
-                    }
+                    onClick={connect}
                   >
                     Connect Google Calendar
                   </button>
