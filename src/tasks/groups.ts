@@ -1,4 +1,4 @@
-import type { Task } from './types'
+import type { Priority, Task } from './types'
 
 export type GroupKey = 'overdue' | 'today' | 'tomorrow' | 'week' | 'later' | 'none'
 
@@ -61,21 +61,36 @@ function byDueDate(a: Task, b: Task): number {
   return new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime()
 }
 
+const RANK: Record<Priority, number> = { HIGH: 0, MEDIUM: 1, LOW: 2 }
+
+/** Highest priority first, then earliest due, undated last. */
+const byPriority = (a: Task, b: Task) => RANK[a.priority] - RANK[b.priority] || byDueDate(a, b)
+
 /**
- * Open tasks stacked by category, A to Z, with tasks that have none last under "No category".
- * Within each category, tasks are earliest due first.
+ * Open tasks stacked by category. The category holding the highest priority task comes first; equal ones go
+ * by their nearest due date, those without any date last, then A to Z with "No category" at the end.
+ * Within each category, tasks follow the same order: priority, then due date.
  */
 export function groupByCategory(tasks: Task[]): CategoryGroup[] {
-  const groups = new Map<string, Task[]>()
-  const none: Task[] = []
+  const groups = new Map<string | null, Task[]>()
   for (const t of tasks) {
-    if (!t.category) none.push(t)
-    else groups.set(t.category, [...(groups.get(t.category) ?? []), t])
+    const category = t.category || null
+    groups.set(category, [...(groups.get(category) ?? []), t])
   }
-  const named = [...groups.entries()]
-    .sort(([a], [b]) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
-    .map(([category, list]) => ({ category, label: category, tasks: [...list].sort(byDueDate) }))
-  return none.length ? [...named, { category: null, label: 'No category', tasks: [...none].sort(byDueDate) }] : named
+  return [...groups.entries()]
+    .map(([category, list]) => ({
+      group: { category, label: category ?? 'No category', tasks: [...list].sort(byPriority) },
+      rank: Math.min(...list.map((t) => RANK[t.priority])),
+      nearest: [...list].sort(byDueDate)[0],
+    }))
+    .sort(
+      (a, b) =>
+        a.rank - b.rank ||
+        byDueDate(a.nearest, b.nearest) ||
+        Number(a.group.category === null) - Number(b.group.category === null) ||
+        a.group.label.localeCompare(b.group.label, undefined, { sensitivity: 'base' }),
+    )
+    .map(({ group }) => group)
 }
 
 /** Whether any task has a category, which switches the list to stacking by category. */

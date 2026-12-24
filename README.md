@@ -4,6 +4,8 @@ React 19, Vite 7, TypeScript, CSS modules. Port 5179. The app shell (sign-in wit
 theme, header with "All Eternivity apps", sidebar, phone bottom bar) is the Password Vault one.
 
 - `/` open tasks with a quick-add bar, `/done` finished tasks, `/profile` with the morning email switch.
+- Open tasks are stacked by category once any task has one: highest priority first, then nearest due date.
+  Groups fold from their heading, remembered per device.
 - A task can have up to 10 reminders. Editing sends back the exact saved times, so a dismissed reminder
   stays dismissed.
 - `ReminderWatcher` asks the backend for due reminders every minute while the app is open and shows
